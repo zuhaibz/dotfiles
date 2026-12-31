@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# bar — switch the OmniWM bar's look. Colours always follow `theme`; this only changes the style.
+#
+#   bar                 show the current look and the choices
+#   bar <look>          switch: crew, phosphor, liner, sky, outrun, bridge, arcade, blueprint
+#   bar next | prev     cycle
+#
+# Each look is an OmniWM profile under config/omniwm/shell/<profile>/ sharing the widgets in
+# config/omniwm/shell/widgets/; crew is the Wayline profile.
+#
+# On Linux the look is the Quickshell island's (config/quickshell/Look.qml), set over its
+# `look` IPC: crew (or none, the plain island), phosphor, bridge, arcade, liner, outrun.
+
+set -euo pipefail
+
+# Linux: the island in Quickshell. BAR_QS and BAR_OS are for bin/tests/bar.sh.
+if [ "${BAR_OS:-$(uname -s)}" = Linux ]; then
+  qs_look() { "${BAR_QS:-qs}" ipc call look "$@"; }
+  case "${1:-}" in
+    "") qs_look list; exit ;;
+    -h | --help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    next | prev)
+      listing="$(qs_look list)"
+      names=()
+      now=0
+      while IFS= read -r line; do
+        [ -n "$line" ] || continue
+        name="$(printf '%s\n' "$line" | sed 's/^[* ]*//' | cut -f1)"
+        case "$line" in "*"*) now=${#names[@]} ;; esac
+        names+=("$name")
+      done <<EOF2
+$listing
+EOF2
+      [ "${#names[@]}" -gt 0 ] || { echo "bar: the island listed no looks" >&2; exit 1; }
+      step=1; [ "$1" = prev ] && step=$((${#names[@]} - 1))
+      look="${names[$(((now + step) % ${#names[@]}))]}" ;;
+    *) look="$1" ;;
+  esac
+  out="$(qs_look set "$look")"
+  case "$out" in ok*) ;; *) echo "bar: $out" >&2; exit 1 ;; esac
+  echo "bar: $look${out#ok}"
+  exit 0
+fi
+
+CTL="${BAR_CTL:-/Applications/OmniWM.app/Contents/MacOS/omniwmctl}"
+SHELL_LUAU="$HOME/.config/omniwm/shell/shell.luau"
+LOOKS=(crew phosphor liner sky outrun bridge arcade blueprint)
+TAGS=("pixel agents on Wayline chips" "green screen, no mercy" "ink on good paper" "big sky over the prairie"
+  "tape hiss and neon grids" "Riker's on the bridge" "insert coin" "drafted in Omaha")
+
+profile_of() { [ "$1" = crew ] && echo wayline || echo "$1"; }
+look_of() { [ "$1" = wayline ] && echo crew || echo "$1"; }
+current() {
+  local p=""
+  if [ -f "$SHELL_LUAU" ]; then
+    p="$(sed -n 's/^[[:space:]]*profile = "\([^"]*\)".*/\1/p' "$SHELL_LUAU")"
+    p="${p%%$'\n'*}"
+  fi
+  look_of "$p"
+}
+index_of() { local i; for i in "${!LOOKS[@]}"; do [ "${LOOKS[$i]}" = "$1" ] && echo "$i" && return; done; echo 0; }
+
+[ -x "$CTL" ] || { echo "bar: OmniWM isn't installed" >&2; exit 1; }
+
+case "${1:-}" in
+  "")
+    now="$(current)"
+    for i in "${!LOOKS[@]}"; do
+      mark=" "; [ "${LOOKS[$i]}" = "$now" ] && mark="*"
+      printf '%s %-9s %s\n' "$mark" "${LOOKS[$i]}" "${TAGS[$i]}"
+    done
+    exit 0 ;;
+  next | prev)
+    i="$(index_of "$(current)")"
+    step=1; [ "$1" = prev ] && step=$((${#LOOKS[@]} - 1))
+    look="${LOOKS[$(((i + step) % ${#LOOKS[@]}))]}" ;;
+  -h | --help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *) look="$1" ;;
+esac
+
+case " ${LOOKS[*]} " in *" $look "*) ;; *) echo "bar: unknown look '$look' (try: ${LOOKS[*]})" >&2; exit 1 ;; esac
+if ! out="$("$CTL" shell profile "$(profile_of "$look")" 2>&1)"; then
+  case "$out" in
+    *no_change*) ;;
+    *) echo "bar: $out" >&2; exit 1 ;;
+  esac
+fi
+echo "bar: $look"

@@ -1,0 +1,27 @@
+{
+  "member": {
+    "council": [
+      {
+        "model": "astra"
+      },
+      {
+        "model": "fable"
+      }
+    ],
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "thinking": "xhigh",
+    "extensions": [],
+    "skills": [],
+    "contextFiles": false
+  },
+  "chairman": {
+    "model": "astra",
+    "exposePersonas": true,
+    "thinking": "max"
+  }
+}

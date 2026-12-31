@@ -1,6 +1,12 @@
+# ── Theme ───────────────────────────────────────────────────────
+# bin/theme renders the active pack's palette to the state dir (Linux and
+# macOS). The ? prefix makes the include optional. The `theme` line below is
+# only the look before theme has ever run: explicit colours in the include
+# override whatever a named theme sets.
+
 # Theme settings
 # theme = dark:catppuccin-macchiato,light:catppuccin-latte
-theme = dark:tokyonight_night,light:tokyonight-day
+theme = dark:TokyoNight Night,light:TokyoNight Day
 background-opacity = 0.85
 background-blur-radius = 30
 # background = #1c2021
@@ -11,6 +17,10 @@ bold-is-bright = true
 
 # window settings
 macos-titlebar-style = hidden
+# Pin new-window size in cells so spawns don't play their
+# open animation at full-screen before AeroSpace tiles them
+window-width = 100
+window-height = 30
 window-decoration = true
 window-theme = auto
 window-padding-color = background
@@ -33,10 +43,10 @@ confirm-close-surface = false
 mouse-hide-while-typing = true
 
 # Font settings
-font-family = "Maple Mono NF Regular"
-font-family-italic = "Maple Mono NF Var Regular Italic"
-font-family-bold-italic = "Maple Mono NF Var Bold Italic"
-font-size = 16
+font-family = "Monaspace Neon Regular"
+font-family-italic = "Monaspace Radon Var Regular Italic"
+font-family-bold-italic = "Monaspace Radon Var Bold Italic"
+font-size = 12
 font-feature = +liga
 cursor-style = block
 adjust-underline-position = 4
@@ -44,6 +54,11 @@ adjust-underline-position = 4
 clipboard-read = allow
 clipboard-write = allow
 clipboard-trim-trailing-spaces = true
+
+# Terminal input keybindings
+keybind = shift+enter=csi:13;2u
+keybind = super+enter=csi:13;9u
+keybind = shift+space=text:\x20
 
 # Split keybindings
 # These are similar to tmux, but with the prefix being cmd+s
@@ -77,4 +92,15 @@ keybind = cmd+s>e=equalize_splits
 copy-on-select = clipboard
 shell-integration-features = cursor,sudo,no-title
 
+custom-shader-animation = true
+
+# DISPLAY_P3 in the shader must match window-colorspace above
+custom-shader = shaders/lantern-cursor.glsl
+
+# the active theme (rendered by bin/theme); overrides still wins
+config-file = ?"~/.local/state/theme/current/theme/ghostty.conf"
 config-file = ?./overrides
+
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 40%

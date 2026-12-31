@@ -1,10 +1,6 @@
 # vim:ft=gitconfig
 [init]
     defaultBranch = main
-[include]
-    # A local gitconfig, outside of version control.
-    # If the file doesn't exist it is silently ignored
-    path = ~/.gitconfig-local
 [alias]
     # list all aliases
     la = "!git config -l | grep alias | cut -c 7-"
@@ -176,12 +172,26 @@
     extendRegexp = true
     lineNumber = true
 [credential]
-	helper = osxkeychain
+    # macOS default. Linux has no osxkeychain, so it resets this and
+    # sets libsecret in ~/.gitconfig-local, which is included last (below)
+    # and therefore wins. Keeping the include last is what lets a
+    # machine-local file override any tracked default, not just add to it.
+    helper = osxkeychain
 [rebase]
     instructionFormat = "[%an - %ar] %s"
     autoStash = true
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+
+[include]
+    # The rendered Delta palette follows the active desktop theme.
+    # Missing includes are ignored before `theme` has run for the first time.
+    path = ~/.local/state/theme/current/theme/delta.gitconfig
+
+    # A local gitconfig, outside of version control.
+    # If the file doesn't exist it is silently ignored
+    path = ~/.gitconfig-local
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential

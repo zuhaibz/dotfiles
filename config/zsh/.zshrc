@@ -17,6 +17,10 @@ else
   compinit -C
 fi
 
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^g' edit-command-line
+
 # register completions for directory nav functions (defined in .zsh_functions)
 compdef _c c
 compdef _h h
@@ -37,6 +41,9 @@ fi
 # display how long all tasks over 10 seconds take
 export REPORTTIME=10
 export KEYTIMEOUT=1              # 10ms delay for key sequences
+
+# don't prompt for confirmation on brew upgrade
+export HOMEBREW_NO_ASK=1
 
 setopt NO_BG_NICE
 setopt NO_HUP                    # don't kill background jobs when the shell exits
@@ -80,8 +87,6 @@ bindkey -M viins "^F" vi-forward-word
 bindkey -M viins "^E" vi-add-eol
 bindkey "^J" history-beginning-search-forward
 bindkey "^K" history-beginning-search-backward
-bindkey "^[[A" history-beginning-search-backward
-bindkey "^[[B" history-beginning-search-forward
 
 # matches case insensitive for lowercase
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
@@ -103,6 +108,14 @@ zstyle ':completion:*' group-name ''
 # Plugin setup
 ########################################################
 
+# mise: per-directory tool version switching (interactive shells)
+# For cron/scripts, set PATH=$HOME/.local/share/mise/shims:... in the crontab
+# or use `mise exec -- <cmd>` directly.
+if command -v mise &>/dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
+
 export ZPLUGDIR="$CACHEDIR/zsh/plugins"
 [[ -d "$ZPLUGDIR" ]] || mkdir -p "$ZPLUGDIR"
 # array containing plugin information (managed by zfetch)
@@ -110,18 +123,9 @@ typeset -A plugins
 
 zfetch mafredri/zsh-async async.plugin.zsh
 zfetch zsh-users/zsh-syntax-highlighting
-zfetch zsh-users/zsh-completions
 zfetch zsh-users/zsh-autosuggestions
 zfetch grigorii-zander/zsh-npm-scripts-autocomplete
-zfetch zsh-users/zsh-history-substring-search
 zfetch Aloxaf/fzf-tab
-zfetch robbyrussell/oh-my-zsh lib/git.zsh
-zfetch robbyrussell/oh-my-zsh plugins/git/git.plugin.zsh
-zfetch robbyrussell/oh-my-zsh plugins/ssh-agent
-zfetch robbyrussell/oh-my-zsh plugins/pyenv
-zfetch b4b4r07/cli-finder
-
-[[ -e ~/.terminfo ]] && export TERMINFO_DIRS=~/.terminfo:/usr/share/terminfo
 
 ########################################################
 # Setup
@@ -130,9 +134,19 @@ zfetch b4b4r07/cli-finder
 if command -v fzf &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd --type f'
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-  export FZF_DEFAULT_OPTS="--color bg:-1,bg+:-1,fg:-1,fg+:#feffff,hl:#993f84,hl+:#d256b5,info:#676767,prompt:#676767,pointer:#676767"
+  _fzf_theme="$HOME/.local/state/theme/current/theme/fzf.opts"
+  if [[ -f "$_fzf_theme" ]]; then
+    export FZF_DEFAULT_OPTS_FILE="$_fzf_theme"
+  else
+    export FZF_DEFAULT_OPTS="--color bg:-1,bg+:-1,fg:-1,fg+:#feffff,hl:#993f84,hl+:#d256b5,info:#676767,prompt:#676767,pointer:#676767"
+  fi
+  unset _fzf_theme
   source <(fzf --zsh)
 fi
+
+# LazyGit merges the stable behavior config with the active rendered palette.
+# Both paths are XDG/Home based, so this is identical on Linux and macOS.
+export LG_CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/lazygit/config.yml,$HOME/.local/state/theme/current/theme/lazygit.yml"
 
 # colored man pages
 export MANROFFOPT='-c'
@@ -147,7 +161,7 @@ typeset -A man_colors=(
   mr "$(tput rev)"
   mh "$(tput dim)"
 )
-for key val in ${(kv)man_colors}; do
+for key val in "${(@kv)man_colors}"; do
   export LESS_TERMCAP_$key=$val
 done
 
@@ -162,23 +176,53 @@ fi
 colorflag=$(ls --color &>/dev/null && echo "--color" || echo "-G")
 
 # source local and config files
-for file in ~/.zshrc.local "$ZDOTDIR/.zsh_prompt" "$ZDOTDIR/.zsh_aliases"; do
+for file in "$ZDOTDIR/.zsh_zuhaibz" ~/.zshrc.local "$ZDOTDIR/.zsh_aliases"; do
   [[ -f "$file" ]] && source "$file"
 done
 
 
 if command -v pnpm &>/dev/null; then
-  export PNPM_HOME="$HOME/Library/pnpm"
+  if [[ "$OSTYPE" == darwin* ]]; then
+    export PNPM_HOME="$HOME/Library/pnpm"
+  else
+    export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+  fi
   [[ ":$PATH:" != *":$PNPM_HOME:"* ]] && export PATH="$PNPM_HOME:$PATH"
-fi
-
-# mise: per-directory tool version switching (interactive shells)
-# For cron/scripts, set PATH=$HOME/.local/share/mise/shims:... in the crontab
-# or use `mise exec -- <cmd>` directly.
-if command -v mise &>/dev/null; then
-  eval "$(mise activate zsh)"
 fi
 
 if command -v jj &>/dev/null; then
   source <(jj util completion zsh)
+fi
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+if command -v starship &>/dev/null; then
+  # Starship has no include directive, so bin/theme renders the whole config
+  # (this repo's config/starship.toml plus the active pack's palette) into the
+  # theme state dir rather than rewriting the tracked file on every switch.
+  #
+  # Guarded: a machine that has not run `theme` yet has no rendered copy, and
+  # pointing STARSHIP_CONFIG at a missing file drops starship to its built-in
+  # defaults instead of falling back to ~/.config/starship.toml.
+  _starship_themed="$HOME/.local/state/theme/current/theme/starship.toml"
+  [[ -f $_starship_themed ]] && export STARSHIP_CONFIG="$_starship_themed"
+  unset _starship_themed
+
+  eval "$(starship init zsh)"
+fi
+
+# OSC 133 prompt and command marks inside tmux. Ghostty's shell integration only
+# covers shells Ghostty starts, so tmux panes need their own. tmux 3.8 turns
+# them into pane-command-* hooks (see tmux.conf) and copy-mode prompt jumps.
+if [[ -n $TMUX ]]; then
+  _osc133_precmd() {
+    local ret=$?
+    (( ${+_osc133_ran} )) && print -n "\e]133;D;$ret\a"
+    unset _osc133_ran
+    print -n '\e]133;A\a'
+  }
+  _osc133_preexec() { _osc133_ran=1; print -n '\e]133;C\a'; }
+  add-zsh-hook precmd _osc133_precmd
+  add-zsh-hook preexec _osc133_preexec
 fi

@@ -1,51 +1,23 @@
 #!/bin/bash
+# Reports macOS system Now Playing, including browser media.
+# Default: "Title - Artist" while playing, empty when paused or silent.
+# --json: {app,song,state,artwork} for playing or paused media.
+# Artwork is base64 from the same snapshot, not a separate player query.
 
-# Function to get Music app track info
-get_music_track() {
-  osascript -l JavaScript <<EOF
-  let output = "";
-  try {
-    const musicApp = Application('Music');
-    if (musicApp.running()) {
-      try {
-        const track = musicApp.currentTrack;
-        const artist = track.artist();
-        const title = track.name();
-        output = \`\${title} - \${artist}\`.substr(0, 50);
-      } catch (e) {
-        // Handle case where track info can't be accessed
-      }
+np=$(nowplaying-cli get --json title artist playbackRate clientBundleIdentifier artworkData 2>/dev/null) || exit 0
+np=$(jq -c '
+  select((.title // "") != "") |
+  {
+    app: (.clientBundleIdentifier // ""),
+    song: ([.title, .artist] | map(select(. != null and . != "")) | join(" - ") | .[0:50]),
+    state: (if (.playbackRate // 0) > 0 then "playing" else "paused" end),
+    artwork: (.artworkData // "")
   }
-} catch (e) {
-  // Music app not found, try Spotify
-}
+' <<<"$np" 2>/dev/null) || exit 0
+[ -n "$np" ] || exit 0
 
-if (output === "") {
-  try {
-    const spotifyApp = Application('Spotify');
-    if (spotifyApp.running()) {
-      try {
-        const track = spotifyApp.currentTrack;
-        const artist = track.artist();
-        const title = track.name();
-        output = \`\${title} - \${artist}\`.substr(0, 50);
-      } catch (e) {
-        // Handle case where track info can't be accessed
-      }
-  }
-} catch (e) {
-  // Spotify app not found
-}
-}
-
-output;
-EOF
-}
-
-# Try to get track info
-track_info=$(get_music_track)
-
-# Output the result
-if [ -n "$track_info" ]; then
-  echo "$track_info"
+if [ "${1:-}" = "--json" ]; then
+  printf '%s\n' "$np"
+else
+  jq -r 'select(.state == "playing").song // empty' <<<"$np"
 fi

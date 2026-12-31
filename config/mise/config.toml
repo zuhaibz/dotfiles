@@ -1,8 +1,418 @@
 [tools]
-node = "26"
-python = "3.14.4"
-"npm:@mariozechner/pi-coding-agent" = "latest"
+# languages / runtimes
+node = "24"
+python = "3.14.7"
+pnpm = "latest"
+bun = "latest"
+deno = "latest"
+lua = "latest"
+go = "latest"
+tree-sitter = "latest"
+
+# clis
+1password-cli = "latest"
+claude-code = "latest"
+codex = "latest"
+
+# npm packages
+"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:@nicknisi/secondlook" = { version = "latest", allow_low_downloads = true }
 "npm:wrangler" = "latest"
+"npm:cf" = "latest"
+"npm:greptile" = "latest"
+"npm:workos" = "latest"
+
+# dev tools
+bat = "latest"
+delta = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+github-cli = "latest"
+glow = "latest"
+gum = "latest"
+jq = "latest"
+lazygit = "latest"
+neovim = "latest"
+ripgrep = "latest"
+shellcheck = "latest"
+starship = "latest"
+stylua = "latest"
+tmux = "latest"
+zoxide = "latest"
+superfile = "latest"
+
+# git
+"github:nicknisi/diffdad" = "latest"
+"github:nicknisi/fleet" = "latest"
+"github:nicknisi/tm" = "latest"
+"github:nicknisi/sessions" = "latest"
+uv = "0.12.12"
+ast-grep = "latest"
+ruby = "latest"
+"npm:@googleworkspace/cli" = "latest"
+just = "latest"
+
+[bootstrap.packages]
+# core utilities newer than what macOS ships
+"brew:bash" = { version = "latest", os = "macos" }
+"brew:git" = { version = "latest", os = "macos" }        # mise has no git backend, this is the only source
+"brew:zsh" = { version = "latest", os = "macos" }        # newer than system /bin/zsh; see [bootstrap.user]
+"brew:grep" = { version = "latest", os = "macos" }
+"brew:vim" = { version = "latest", os = "macos" }
+
+# no mise backend: linux-only builds, perl scripts, or source-only releases
+"brew:btop" = { version = "latest", os = "macos" }       # a top alternative (aqua:btop is linux-only)
+"brew:chafa" = { version = "latest", os = "macos" }      # wallpaper previews in `theme`
+"brew:cloc" = { version = "latest", os = "macos" }       # lines of code counter
+"brew:entr" = { version = "latest", os = "macos" }       # file watcher / command runner
+"brew:fswatch" = { version = "latest", os = "macos" }    # fs event watcher
+"brew:gnupg" = { version = "latest", os = "macos" }      # GPG
+"brew:highlight" = { version = "latest", os = "macos" }  # code syntax highlighting
+"brew:tree" = { version = "latest", os = "macos" }       # pretty-print directory contents
+"brew:wdiff" = { version = "latest", os = "macos" }      # word differences in text files
+"brew:wget" = { version = "latest", os = "macos" }       # internet file retriever
+
+# Arch Linux desktop
+"pacman:adwaita-icon-theme" = { version = "latest", os = "linux" }
+"pacman:awww" = { version = "latest", os = "linux" }
+"pacman:batsignal" = { version = "latest", os = "linux" }
+"pacman:bluez" = { version = "latest", os = "linux" }
+"pacman:bluez-utils" = { version = "latest", os = "linux" }
+"pacman:brightnessctl" = { version = "latest", os = "linux" }
+"pacman:btop" = { version = "latest", os = "linux" }
+"pacman:chafa" = { version = "latest", os = "linux" } # wallpaper previews in `theme`
+"pacman:cloc" = { version = "latest", os = "linux" }
+"pacman:cliphist" = { version = "latest", os = "linux" }
+"pacman:file" = { version = "latest", os = "linux" }
+"pacman:ghostty" = { version = "latest", os = "linux" }
+"pacman:grim" = { version = "latest", os = "linux" }
+"pacman:hypridle" = { version = "latest", os = "linux" }
+"pacman:hyprland" = { version = "latest", os = "linux" }
+"pacman:hyprlock" = { version = "latest", os = "linux" }
+"pacman:hyprpolkitagent" = { version = "latest", os = "linux" }
+"pacman:hyprsunset" = { version = "latest", os = "linux" }
+"pacman:imagemagick" = { version = "latest", os = "linux" }
+"pacman:kimageformats" = { version = "latest", os = "linux" } # AVIF wallpapers on the quickshell lock screen
+"pacman:libavif" = { version = "latest", os = "linux" } # kimageformats loads it for AVIF
+"pacman:libheif" = { version = "latest", os = "linux" } # imagemagick loads it for AVIF thumbnails
+"pacman:libnotify" = { version = "latest", os = "linux" }
+"pacman:luajit" = { version = "latest", os = "linux" } # launcher helpers
+"pacman:nautilus" = { version = "latest", os = "linux" }
+"pacman:networkmanager" = { version = "latest", os = "linux" }
+"pacman:noto-fonts-emoji" = { version = "latest", os = "linux" }
+"pacman:otf-monaspace" = { version = "latest", os = "linux" }
+"pacman:pacman-contrib" = { version = "latest", os = "linux" } # paccache
+"pacman:pipewire" = { version = "latest", os = "linux" }
+"pacman:pipewire-pulse" = { version = "latest", os = "linux" }
+"pacman:playerctl" = { version = "latest", os = "linux" }
+"pacman:plymouth" = { version = "latest", os = "linux" }
+"pacman:power-profiles-daemon" = { version = "latest", os = "linux" }
+"pacman:quickshell" = { version = "latest", os = "linux" }
+"pacman:rtkit" = { version = "latest", os = "linux" } # realtime scheduling for pipewire
+"pacman:slurp" = { version = "latest", os = "linux" }
+"pacman:swappy" = { version = "latest", os = "linux" }
+"pacman:tailscale" = { version = "latest", os = "linux" }
+"pacman:ttf-nerd-fonts-symbols" = { version = "latest", os = "linux" }
+"pacman:udiskie" = { version = "latest", os = "linux" }
+"pacman:upower" = { version = "latest", os = "linux" }
+"pacman:uwsm" = { version = "latest", os = "linux" }
+"pacman:vim" = { version = "latest", os = "linux" }
+"pacman:wf-recorder" = { version = "latest", os = "linux" }
+"pacman:wireplumber" = { version = "latest", os = "linux" }
+"pacman:wl-clipboard" = { version = "latest", os = "linux" }
+"pacman:wtype" = { version = "latest", os = "linux" }
+"pacman:xdg-desktop-portal-hyprland" = { version = "latest", os = "linux" }
+"pacman:xdg-utils" = { version = "latest", os = "linux" }
+"pacman:zsh" = { version = "latest", os = "linux" }
+
+# macOS only
+"brew:noti" = { os = "macos" }                      # notifications from scripts
+"brew:trash" = { os = "macos" }                     # rm, but to the trash
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:wezterm" = { os = "macos" }
+"brew-cask:karabiner-elements" = { os = "macos" }
+"brew-cask:font-symbols-only-nerd-font" = { os = "macos" }
+"brew-cask:font-monaspace" = { os = "macos" }
+
+# Linux system services used by the desktop session.
+[bootstrap.services.NetworkManager]
+state = "running"
+enabled = true
+
+[bootstrap.services.bluetooth]
+state = "running"
+enabled = true
+
+[bootstrap.services."power-profiles-daemon"]
+state = "running"
+enabled = true
+
+[bootstrap.services.tailscaled]
+state = "running"
+enabled = true
+
+# Weekly trim of /var/cache/pacman/pkg to the last 3 versions of each package,
+# which keeps enough old kernels around to downgrade from.
+[bootstrap.services."paccache.timer"]
+state = "running"
+enabled = true
+
+# Root-owned files, copied from ./files (a relative source resolves from this
+# directory). The getty@tty1 drop-in replaces SDDM: tty1 logs in at boot and
+# config/zsh/.zprofile starts Hyprland through uwsm. The drop-in only runs when
+# the kernel cmdline unlocks a LUKS disk, the one gate before the desktop.
+# Nothing gets restarted, so it lands on the next boot. On a machine that had
+# SDDM, run `sudo systemctl disable sddm` once. mise can't do that part,
+# because a declared service defaults to state = "running" and would start SDDM
+# again.
+# mise won't create a file's missing parent, so declare the drop-in directory.
+[bootstrap.directories."/etc/systemd/system/getty@tty1.service.d"]
+os = "linux"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/system/getty@tty1.service.d/autologin.conf"]
+os = "linux"
+source = "./files/etc/systemd/system/getty@tty1.service.d/autologin.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
+# The drop-in's ExecStart: autologin once per boot (a mark in /run), the stock
+# getty with a password prompt on every restart.
+[bootstrap.files."/usr/local/lib/tty1-getty"]
+os = "linux"
+source = "./files/usr/local/lib/tty1-getty"
+owner = "root"
+group = "root"
+mode = "0755"
+
+# NetworkManager runs this on each connection to set the time zone from the
+# network's location.
+[bootstrap.files."/etc/NetworkManager/dispatcher.d/10-timezone"]
+os = "linux"
+source = "./files/etc/NetworkManager/dispatcher.d/10-timezone"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.repos]
+"~/Developer/pi-extensions" = { url = "git@github.com:nicknisi/pi-extensions.git" }
+"~/Developer/ideation" = { url = "git@github.com:nicknisi/ideation.git" }
+"~/Developer/karen" = { url = "git@github.com:nicknisi/karen.git" }
+"~/Developer/personal-workos-skills" = { url = "git@github.com:nicknisi/personal-workos-skills.git" }
+"~/Developer/claude-plugins" = { url = "git@github.com:nicknisi/claude-plugins.git" }
+"~/Developer/riker" = { url = "git@github.com:workos/riker.git" }
+
+# Login shell. /bin/zsh works on both platforms: macOS ships zsh there, and
+# on Arch /bin is a symlink to /usr/bin. Mise appends it to /etc/shells if
+# missing, then runs chsh (mise bootstrap user apply). Absolute path required.
+[bootstrap.user]
+login_shell = "/bin/zsh"
+
+# macOS preferences.
+[bootstrap.macos.finder]
+show_all_files = false
+show_pathbar = true
+show_status_bar = true
+
+[bootstrap.macos.keyboard]
+key_repeat = 1
+initial_key_repeat = 15
+press_and_hold = false
+
+[bootstrap.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.macos.defaults]
+NSGlobalDomain = { AppleShowAllExtensions = true, NSNavPanelExpandedStateForSaveMode = true, AppleKeyboardUIMode = 3, AppleFontSmoothing = 2, NSWindowShouldDragOnGesture = true }
+"com.apple.finder" = { FXDefaultSearchScope = "SCcf" }
+
+# Defaults don't take effect until the app restarts, and these two aren't
+# `defaults` at all: an array value mise can't write, and a file flag.
+[bootstrap.hooks.post-defaults]
+run = """
+  if [ "$(uname)" = "Darwin" ]; then
+    chflags nohidden ~/Library
+    for app in Safari Finder Dock Mail SystemUIServer; do killall "$app" 2>/dev/null || true; done
+  fi
+"""
+
+# mise's brew: packages need Homebrew present first.
+[bootstrap.hooks.pre-packages]
+run = """
+  if [ "$(uname)" = "Darwin" ]; then
+    mise run install-homebrew
+  fi
+"""
+
+[bootstrap.hooks.post-packages]
+run = """
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+  case ",${MISE_ENV:-}," in *,devcontainer,*) exit 0 ;; esac
+  case "$(uname -s)" in
+    Darwin) sh "$repo/config/mise/bootstrap-macos.sh" "$repo" ;;
+    Linux)
+      if command -v pacman >/dev/null; then
+        sh "$repo/config/mise/bootstrap-arch.sh"
+      fi ;;
+  esac
+"""
+
+# Pi loads @riker from ~/Developer/riker-live (see settings.json): a detached
+# checkout of main, set up the way riker's docs/guide/internals.md describes,
+# so switching branches in ~/Developer/riker doesn't change the running Riker.
+# This runs after tools so pnpm exists on a fresh machine. Once riker-live is
+# there it's left alone; `riker update` moves it forward.
+[bootstrap.hooks.post-tools]
+run = """
+  dev="$HOME/Developer/riker"
+  live="$HOME/Developer/riker-live"
+  if [ -d "$dev/.git" ] && [ ! -e "$live" ]; then
+    git -C "$dev" fetch --quiet origin
+    git -C "$dev" worktree add --quiet --detach "$live" origin/main
+    (cd "$live" && pnpm install --filter riker)
+    mkdir -p "$HOME/.local/bin"
+    ln -sfn "$live/packages/riker/bin/riker.ts" "$HOME/.local/bin/riker"
+  fi
+"""
+
+[tasks.install-homebrew]
+description = "Install homebrew onto the system."
+run = """
+  if command -v brew >/dev/null 2>&1; then
+    echo "homebrew already installed at $(brew --prefix)"
+    exit 0
+  fi
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+"""
+
+# `mise bootstrap` runs this after [tools] are installed.
+[tasks.bootstrap]
+description = "Register repo-local Git filters."
+run = """
+  # DOTFILES_DIR/DOTFILES come from zshenv; fall back to the canonical dev
+  # dir when absent (install.sh aligns both names on every machine)
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+
+  echo "==> git filters"
+  git -C "$repo" config filter.pi-settings.clean "jq 'del(.lastChangelogVersion, .extensionChangelogVersions)'"
+  git -C "$repo" config filter.pi-settings.required false
+"""
+
+[tasks.setup-git]
+description = "Configure the local Git identity for this machine."
+run = """
+  default_name="$(git config --global --includes --get user.name || true)"
+  default_email="$(git config --global --includes --get user.email || true)"
+  default_github="$(git config --global --includes --get github.user || true)"
+
+  printf "Name [%s]: " "$default_name"
+  IFS= read -r name
+  printf "Email [%s]: " "$default_email"
+  IFS= read -r email
+  printf "GitHub username [%s]: " "$default_github"
+  IFS= read -r github
+
+  name="${name:-$default_name}"
+  email="${email:-$default_email}"
+  github="${github:-$default_github}"
+  if [ -z "$name" ] || [ -z "$email" ] || [ -z "$github" ]; then
+    echo "Name, email, and GitHub username are required." >&2
+    exit 1
+  fi
+
+  git config --file "$HOME/.gitconfig-local" user.name "$name"
+  git config --file "$HOME/.gitconfig-local" user.email "$email"
+  git config --file "$HOME/.gitconfig-local" github.user "$github"
+  echo "Wrote $HOME/.gitconfig-local"
+"""
+
+[tasks."update:system"]
+description = "Update system packages: Homebrew, and pacman/AUR on Arch."
+run = """
+  if command -v brew >/dev/null 2>&1; then
+    brew update && brew upgrade
+  fi
+  if command -v pacman >/dev/null 2>&1; then
+    # --sudoloop keeps sudo fresh through long AUR builds
+    aur_helper="$(command -v yay || command -v paru || true)"
+    if [ -n "$aur_helper" ]; then
+      "$aur_helper" -Syu --noconfirm --sudoloop
+    else
+      sudo pacman -Syu --noconfirm
+    fi
+  fi
+"""
+
+[tasks."update:tools"]
+description = "Update mise, managed tools, uv tools, and Pi extensions."
+run = """
+  echo "==> mise"
+  # self-update only applies to the standalone installer, not a brew install
+  case "$(command -v mise)" in */homebrew/*) ;; *) mise self-update -y ;; esac
+  mise upgrade
+
+  echo "==> uv"
+  command -v uv >/dev/null 2>&1 && uv tool upgrade --all
+
+  echo "==> pi extensions"
+  pi update --extensions
+"""
+
+[tasks."update:plugins"]
+description = "Update Neovim and zsh plugins."
+run = """
+  echo "==> neovim"
+  nvim --headless '+Lazy! sync' +qa
+
+  echo "==> zsh plugins"
+  # zfetch's plugin map is built by .zshrc, so read it from an interactive zsh
+  zsh -ic 'for k in ${(k)plugins}; do echo "$plugins[$k]"; done' |
+  while read -r dir; do
+    git -C "$dir" pull --quiet --recurse-submodules && echo "  $(basename "$dir")"
+  done
+"""
+
+[tasks."update:dotfiles"]
+description = "Fast-forward this repository when it is on main."
+run = """
+  # global config, so MISE_PROJECT_ROOT is wherever you're standing
+  # DOTFILES_DIR/DOTFILES come from zshenv; fall back to the canonical dev
+  # dir when absent (install.sh aligns both names on every machine)
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+  if [ "$(git -C "$repo" symbolic-ref --short HEAD)" = "main" ]; then
+    git -C "$repo" pull --ff-only origin main
+  else
+    echo "not on main, skipping"
+  fi
+
+  echo "==> pi doctor"
+  "$repo/bin/pi-doctor"
+"""
+
+[tasks."update:all"]
+description = "Update system packages, tools, plugins, and this repository, showing only what changed."
+# runs each update:* task quietly; run one directly for its full output
+run = '"${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}/bin/update-all"'
+
+# [dotfiles] lives in the repo-root mise.toml, NOT here: its sources are
+# relative to the declaring file's directory, so from the global config they'd
+# resolve against ~/.config (through the ~/.config/mise symlink) instead of the
+# repo. From the repo-root mise.toml they resolve against the clone itself,
+# wherever it lives. Run dotfiles commands from inside the repo:
+#   mise bootstrap dotfiles status|diff|apply
 
 [settings]
-idiomatic_version_file_enable_tools = ["terraform", "node"]
+idiomatic_version_file_enable_tools = ["node"]
+minimum_release_age_excludes = [
+  "npm:@earendil-works/pi-coding-agent",
+  "npm:@nicknisi/secondlook",
+  "github:nicknisi/diffdad",
+  "github:nicknisi/fleet",
+  "github:nicknisi/tm",
+  "github:nicknisi/sessions",
+  "claude-code",
+]

@@ -1,0 +1,17 @@
+{
+  "style": "box",
+  "separator": "  ",
+  "spinner": {
+    "color": "thinkingMax"
+  },
+  "working": {
+    "highlightColor": "accent"
+  },
+  "items": {
+    "statuses": {
+      "hide": [
+        "mcp"
+      ]
+    }
+  }
+}

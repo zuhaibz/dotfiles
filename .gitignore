@@ -8,25 +8,25 @@ Brewfile.lock.json
 lazy-lock.json
 config/kitty/kitty-overrides.conf
 config/zsh/.zsh_history
-config/zsh/.zcompdump
+config/zsh/.zcompdump*
 config/zsh/.zsh_sessions
 config/ghostty/overrides
 node_modules/
 build/
 config/karabiner/automatic_backups/
 
-# claude — track only config, ignore app-generated content
+# claude â€” track only config, ignore app-generated content
 home/.claude/*
 !home/.claude/settings.json
 !home/.claude/CLAUDE.md
 
-# pi agent — track only config, ignore runtime data
+# pi agent â€” track only config, ignore runtime data
 home/.pi/agent/auth.json
+home/.pi/agent/trust.json
 home/.pi/agent/sessions/
 home/.pi/agent/git/
 home/.pi/agent/run-history.jsonl
 home/.pi/agent/models-store.json
-home/.pi/agent/skills/
 
 .idea/
 .aider*
@@ -36,3 +36,34 @@ config/zed/*
 !config/zed/keymap.json
 !config/zed/tasks.json
 !config/zed/themes/
+home/.pi/agent/.pi-hermes-locks.sqlite*
+home/.pi/agent/mcp-cache.json
+home/.pi/agent/mcp-auth.json
+home/.pi/agent/mcp.log*
+home/.pi/agent/mcp-npx-cache.json
+home/.pi/agent/pi-hermes-memory/
+home/.pi/agent/projects-memory/
+home/.pi/agent/extensions/mcp.local.bak/
+home/.pi/agent/agents/
+home/.pi/agent/intercom/
+home/.pi/agent/relay/
+home/.pi/agent/heads-up/
+home/.pi/agent/subagent-runs/
+home/.pi/agent/subagent-worktrees/
+home/.pi/agent/workflow-runs/
+home/.pi/remote-control/
+home/.pi/agent/fff/
+ctx-sync.log
+home/.pi/agent/skills/diagnose-crash
+home/.claude/themes/system.json
+home/.pi/agent/themes/system.json
+home/.pi/agent/helpers/pi-computer-use/linux-bridge
+config/wezterm/theme-current.lua
+home/.pi/web-search-cache/
+
+# rendered by bin/theme from themes/templates/omniwm.luau.tpl
+config/omniwm/shell/themes/dotfiles.luau
+
+# local caches and state, not config
+bin/__pycache__/
+home/.pi/agent/pi-web-access/

@@ -10,8 +10,8 @@ local formatters = {
   html = { "prettier", "vpfmt", "oxfmt" },
   yaml = { "prettier", "vpfmt", "oxfmt" },
   css = { "stylelint", "prettier", "vpfmt", "oxfmt" },
-  sh = { "shellcheck", "shfmt" },
-  python = { "black", "isort" },
+  sh = { "shellcheck", "shfmt", stop_after_first = false },
+  python = { "black", "isort", stop_after_first = false },
   go = { "gofmt" },
   lua = { "stylua" },
   ruby = { "rubocop" },
@@ -19,15 +19,6 @@ local formatters = {
 }
 
 return {
-  {
-    "liuchengxu/vista.vim",
-    lazy = true,
-    cmd = "Vista",
-    cond = not vim.g.vscode,
-    config = function()
-      vim.g.vista_default_executive = "nvim_lsp"
-    end,
-  },
   {
     "neovim/nvim-lspconfig",
     lazy = false,
@@ -38,6 +29,7 @@ return {
         "williamboman/mason.nvim",
         opts = {
           ui = {
+            border = "rounded",
             icons = {
               package_installed = "✓",
               package_pending = "➜",
@@ -46,7 +38,7 @@ return {
           },
         },
       },
-      { "williamboman/mason-lspconfig.nvim", version = "^1.0.0" },
+      { "williamboman/mason-lspconfig.nvim", version = "^2.0.0" },
       "saghen/blink.cmp",
     },
     config = function()

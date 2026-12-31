@@ -8,4 +8,4 @@ Codex will review your output once you are done.
 
 ## Plugin Config
 
-ideation-output: /Users/nicknisi/Notes/!Ideation
+ideation-output: ~/Notes/!Ideation
