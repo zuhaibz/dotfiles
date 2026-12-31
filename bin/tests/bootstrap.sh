@@ -5,8 +5,6 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin" "$tmp/config"
-awk '/^\[bootstrap.hooks.post-packages\]/{copy=1; print; next} /^\[/{copy=0} copy' \
-  "$root/config/mise/config.toml" >"$tmp/config/config.toml"
 cat >"$tmp/bin/fake" <<'SH'
 #!/bin/sh
 case ${0##*/} in
@@ -20,6 +18,13 @@ chmod +x "$tmp/bin/fake"
 for name in uname swiftc launchctl pacman yay systemctl; do ln -s fake "$tmp/bin/$name"; done
 apply() {
   mkdir -p "$tmp/$1"
+  case "$1" in
+    mac) manifest=config.omniwm.toml ;;
+    arch) manifest=config.arch.toml ;;
+    *) manifest=config.devcontainer.toml ;;
+  esac
+  awk '/^\[bootstrap.hooks.post-packages\]/{copy=1; print; next} /^\[/{copy=0} copy' \
+  "$root/config/mise/$manifest" >"$tmp/config/config.toml"
   env -i HOME="$tmp/$1" PATH="$tmp/bin:$PATH" MISE_OFFLINE=1 DOTFILES_DIR="$root" \
     MISE_GLOBAL_CONFIG_FILE="$tmp/config/config.toml" MISE_ENV="${3:-}" OS="$2" \
     mise -C "$tmp/$1" bootstrap --only packages --yes

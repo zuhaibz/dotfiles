@@ -16,18 +16,30 @@ set -Eeuo pipefail
 # guarantees it resolves on every machine)
 DOTFILES="${DOTFILES_DIR:-$HOME/Developer/dotfiles}"
 DRY_RUN=false
+prompt=true
+karabiner=0
+omniwm=0
+preferences=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
   -n | --dry-run) DRY_RUN=true; shift ;;
+  --non-interactive) prompt=false; shift ;;
+  --karabiner) karabiner=1; shift ;;
+  --omniwm) omniwm=1; shift ;;
+  --macos-preferences) preferences=1; shift ;;
   -h | --help)
     cat <<'USAGE'
 install.sh — set up this machine from scratch
 
   -n, --dry-run   print each command instead of running it
-  -h, --help      this
+  --non-interactive   skip the three optional Mac questions
+  --karabiner         install Karabiner-Elements and link its config
+  --omniwm            enable OmniWM config and login helpers
+  --macos-preferences apply defaults and restart affected apps
+  -h, --help          this
 
-env: NO_COLOR
+env: NO_COLOR, DOTFILES_DIR, MISE_ENV=devcontainer|ubuntu|arch
 USAGE
     exit 0
     ;;
@@ -78,6 +90,54 @@ banner
 [[ "$DRY_RUN" == true ]] &&
   printf '\n %s%s dry run — nothing will be written%s\n' "$YELLOW" "$([[ "$FANCY" == true ]] && echo '☂' || echo '!')" "$RESET"
 
+# Read from the terminal even when bash is reading this script from a pipe.
+ask() {
+  local answer
+  [[ "$prompt" == true && "$DRY_RUN" == false && -t 1 ]] || return 1
+  printf '%s [y/N] ' "$1"
+  IFS= read -r answer </dev/tty || return 1
+  case "$answer" in y|Y|yes|Yes|YES) return 0 ;; *) return 1 ;; esac
+}
+
+os=$(uname -s)
+profile=base
+skip=dotfiles
+if [[ "$os" == Darwin ]]; then
+  profile=macos
+  step "Optional Mac components (skipping leaves existing settings alone)"
+  if [[ $karabiner == 1 ]] || ask "Install Karabiner-Elements and link keyboard remaps?"; then
+    profile+=,karabiner
+  fi
+  if [[ $omniwm == 1 ]] || ask "Link OmniWM and start its monitor, agent and calendar login helpers?"; then
+    profile+=,omniwm
+    omniwm=1
+  fi
+  if [[ $preferences == 1 ]] || ask "Apply Finder, keyboard and trackpad defaults and restart Safari, Mail, Finder, Dock and SystemUIServer?"; then
+    profile+=,preferences
+  fi
+elif [[ "$os" == Linux ]]; then
+  if [[ ",${MISE_ENV:-}," == *,devcontainer,* ]]; then
+    profile=devcontainer
+  elif [[ -n ${WSL_DISTRO_NAME:-} || -n ${WSL_INTEROP:-} || ${MISE_ENV:-} == ubuntu ]] ||
+       grep -qi microsoft /proc/sys/kernel/osrelease || grep -Eq '^ID="?ubuntu"?$' /etc/os-release; then
+    profile=ubuntu
+    command -v apt-get >/dev/null || die "The WSL profile requires Ubuntu with apt-get"
+    step "Ubuntu terminal prerequisites"
+    run sudo apt-get update
+    run sudo apt-get install -y --no-install-recommends git git-lfs zsh curl ca-certificates openssh-client build-essential cmake bc unzip xz-utils file
+  elif [[ -f /etc/arch-release ]] && command -v pacman >/dev/null; then
+    profile=arch
+  else
+    die "Supported Linux targets are Arch and Ubuntu"
+  fi
+  if [[ "$profile" != arch ]]; then
+    skip=packages,files,services,dotfiles
+  fi
+else
+  die "Run on macOS, Arch Linux or Ubuntu"
+fi
+note "Mise profiles: $profile"
+
 step "Checking for git"
 if command -v git &>/dev/null; then
   note "$(git --version)"
@@ -89,7 +149,7 @@ else
 fi
 
 step "Aligning the dev directory"
-# Config references ~/Developer everywhere (pi extensions, bootstrap.repos).
+# Keep both development directory conventions available.
 # Whichever dev dir exists becomes physical and the other name symlinks to
 # it, so both paths resolve on every machine and either convention works.
 if [[ ! -e "$HOME/Developer" && -d "$HOME/code" ]]; then
@@ -116,24 +176,19 @@ fi
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 [[ "$DRY_RUN" == true ]] || command -v mise &>/dev/null || die "mise is still not on PATH"
 
-# Load the config directory so mise also reads config.devcontainer.toml before linking.
+# Select only this run's profiles. Link once, after trust, even from inside the checkout.
+export DOTFILES_DIR="$DOTFILES" MISE_ENV="$profile" DOTFILES_OMNIWM="$omniwm"
+step "Trusting the checkout"
+run mise trust "$DOTFILES"
 step "Bootstrapping the machine"
-if [[ ",${MISE_ENV:-}," == *,devcontainer,* ]]; then
-  # Linux system files, services and pacman packages belong to the Arch desktop.
-  run env "MISE_CONFIG_DIR=$DOTFILES/config/mise" mise bootstrap --yes --skip-dirty --skip packages,files,services
-else
-  run env "MISE_GLOBAL_CONFIG_FILE=$DOTFILES/config/mise/config.toml" \
-    mise bootstrap --yes --skip-dirty
-fi
+run env "MISE_CONFIG_DIR=$DOTFILES/config/mise" mise -C "$DOTFILES" bootstrap --yes --skip-dirty --skip "$skip"
 
 step "Applying dotfiles"
-# [dotfiles] lives in the repo-root mise.toml; its relative sources resolve
-# against the repo, so this must run from inside the clone.
-run mise trust "$DOTFILES"
 run mise -C "$DOTFILES" bootstrap dotfiles apply --yes
 
 # ── Done ────────────────────────────────────────────────────────
 
+if [[ "$DRY_RUN" == true ]]; then exit 0; fi
 SIGNOFFS=(
   "Go forth and misconfigure something."
   "Your terminal is now insufferable. Congratulations."

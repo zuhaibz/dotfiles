@@ -43,11 +43,9 @@ MISE_ENV=devcontainer "$doctor"
 [[ ! -e $HOME/log ]]
 WAYLAND_DISPLAY='' "$doctor" >"$tmp/report"
 grep -q 'SKIP.*Wayland' "$tmp/report"
-mkdir -p "$HOME/Developer/riker-live"
 rm "$HOME/.pi"
 if "$doctor" >"$tmp/report"; then exit 1; fi
 grep -q 'FAIL.*\.pi should link' "$tmp/report"
-grep -q 'FAIL.*Riker live' "$tmp/report"
 grep -q 'FAIL.*Quickshell not running' "$tmp/report"
 [[ ! -e $HOME/.pi && $(<"$HOME/.config/omniwm/shell/themes/dotfiles.luau") == custom ]]
 echo DOCTOR_PASS

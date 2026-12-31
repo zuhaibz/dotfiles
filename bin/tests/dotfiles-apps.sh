@@ -6,8 +6,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 repo="$tmp/checkout"
 mkdir -p "$repo/config/omniwm/shell" "$repo/home" "$tmp/home" "$tmp/bin"
-cp "$root/mise.toml" "$repo/"
-cp -R "$root/config/rex" "$repo/config/"
+cp "$root"/mise*.toml "$repo/"
+awk -F'"' '/^"~\/.config\// {print $4}' "$repo"/mise*.toml | while read -r src; do mkdir -p "$repo/$src"; done
+cp -R "$root/config/rex/." "$repo/config/rex/"
 ln -s "$root/themes" "$repo/themes"
 ln -s "$root/bin" "$repo/bin"
 touch "$repo/home/.fixture"
@@ -28,7 +29,7 @@ esac
 SH
 chmod +x "$tmp/bin/"*
 apply() {
-  env -i HOME="$tmp/home" PATH="$tmp/bin:$PATH" REX_SERVER=remote MISE_OFFLINE=1 \
+  env -i HOME="$tmp/home" PATH="$tmp/bin:$PATH" REX_SERVER=remote MISE_OFFLINE=1 MISE_ENV=macos,omniwm DOTFILES_OMNIWM=1 \
     MISE_TRUSTED_CONFIG_PATHS="$repo" mise -C "$repo" bootstrap dotfiles apply --yes
 }
 

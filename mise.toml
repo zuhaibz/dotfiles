@@ -9,7 +9,23 @@
 # relative sources there would resolve against ~/.config (through the
 # ~/.config/mise symlink), not this repo.
 [dotfiles]
-"~/.config/*" = "config/*"
+"~/.config/alacritty" = "config/alacritty"
+"~/.config/ghostty" = "config/ghostty"
+"~/.config/git" = "config/git"
+"~/.config/kitty" = "config/kitty"
+"~/.config/lazygit" = "config/lazygit"
+"~/.config/mcp" = "config/mcp"
+"~/.config/mise" = "config/mise"
+"~/.config/nvim" = "config/nvim"
+"~/.config/ponytail" = "config/ponytail"
+"~/.config/ripgrep" = "config/ripgrep"
+"~/.config/sesh" = "config/sesh"
+"~/.config/ssh" = "config/ssh"
+"~/.config/starship.toml" = "config/starship.toml"
+"~/.config/tmux" = "config/tmux"
+"~/.config/wezterm" = "config/wezterm"
+"~/.config/zed" = "config/zed"
+"~/.config/zsh" = "config/zsh"
 "~/.??*" = "home/.??*"
 
 [bootstrap.hooks.post-dotfiles]
@@ -20,7 +36,7 @@ run = '''
   # Bridge and Wayline need a palette even before the first theme switch.
   dir="$HOME/.config/omniwm/shell/themes"
   current="$HOME/.local/state/theme/current/theme/omniwm.luau"
-  if [ "$HOME/.config/omniwm" -ef config/omniwm ] && [ ! -e "$dir/dotfiles.luau" ]; then
+  if [ "${DOTFILES_OMNIWM:-0}" = 1 ] && [ "$HOME/.config/omniwm" -ef config/omniwm ] && [ ! -e "$dir/dotfiles.luau" ]; then
     mkdir -p "$dir"
     if [ -s "$current" ]; then
       cp "$current" "$dir/dotfiles.luau"

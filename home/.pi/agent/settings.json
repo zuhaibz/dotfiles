@@ -248,8 +248,6 @@
   },
   "outputPad": 1,
   "packages": [
-    "../../Developer/karen",
-    "../../Developer/riker-live/packages/riker",
     {
       "source": "git:github.com/DietrichGebert/ponytail",
       "skills": [
@@ -300,9 +298,6 @@
     "npm:@fitchmultz/pi-apply-edits"
   ],
   "quietStartup": true,
-  "skills": [
-    "~/Developer/personal-workos-skills"
-  ],
   "theme": "system",
   "tuiMode": "fullscreen",
   "warnings": {

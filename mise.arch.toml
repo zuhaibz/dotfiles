@@ -1,0 +1,6 @@
+[dotfiles]
+"~/.config/hypr" = "config/hypr"
+"~/.config/pacman" = "config/pacman"
+"~/.config/quickshell" = "config/quickshell"
+"~/.config/voxtype" = "config/voxtype"
+"~/.config/wofi" = "config/wofi"

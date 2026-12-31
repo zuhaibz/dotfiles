@@ -1,7 +1,7 @@
 #!/bin/sh
 # Set the system time zone from the network's public IP whenever NetworkManager
 # reports full connectivity. Installed to /etc/NetworkManager/dispatcher.d/ by
-# the post-packages hook in config/mise/config.toml.
+# the files section in config/mise/config.arch.toml.
 #
 # Runs as root, so timedatectl needs no polkit rule. IP geolocation reports the
 # VPN's location rather than ours, so a Tailscale exit node skips the update.

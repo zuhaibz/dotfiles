@@ -16,8 +16,15 @@ link() {
 }
 
 need mise git zsh nvim tmux node jq
-# Match the two repo-root mise.toml globs, not files inside managed directories.
-for src in "$root"/config/*; do link "$src" "$HOME/.config/${src##*/}"; done
+# Only check links required for the current platform.
+for src in "$root"/config/*; do
+  case ${src##*/} in
+    karabiner|omniwm) continue ;;
+    aerospace|rex|rift) [[ $(uname -s) == Darwin ]] || continue ;;
+    hypr|pacman|quickshell|voxtype|wofi) [[ -f /etc/arch-release ]] || continue ;;
+  esac
+  link "$src" "$HOME/.config/${src##*/}"
+done
 for src in "$root"/home/.??*; do link "$src" "$HOME/${src##*/}"; done
 
 if command -v git >/dev/null; then
@@ -26,10 +33,7 @@ if command -v git >/dev/null; then
     fail 'Pi clean filter missing or stale: run mise run bootstrap'
 fi
 if command -v jq >/dev/null && command -v node >/dev/null; then
-  "$root/bin/pi-doctor" || fail 'Pi local paths: check bootstrap.repos and post-tools'
-  if [[ -d $HOME/Developer/riker-live && ! -x $HOME/.local/bin/riker ]]; then
-    fail 'Riker live checkout exists but ~/.local/bin/riker is missing or not executable'
-  fi
+  "$root/bin/pi-doctor" || fail 'Check Pi local paths in settings.json'
 else
   skip 'Pi paths need jq and node'
 fi
@@ -41,11 +45,13 @@ case $platform in
     [[ $(getent passwd "$(id -un)" | cut -d: -f7) == /usr/bin/zsh ]] || fail 'Expected /usr/bin/zsh in the devcontainer'
     ;;
   Darwin)
-    [[ -s $HOME/.config/omniwm/shell/themes/dotfiles.luau ]] || fail 'OmniWM palette missing or empty'
-    for name in omniwm-monitors omniwm-agents omniwm-calendar; do
-      launchctl print "gui/$(id -u)/com.nicknisi.$name" 2>/dev/null | grep 'state = running' >/dev/null ||
-        fail "LaunchAgent com.nicknisi.$name not running"
-    done
+    if [[ $HOME/.config/omniwm -ef $root/config/omniwm ]]; then
+      [[ -s $HOME/.config/omniwm/shell/themes/dotfiles.luau ]] || fail 'OmniWM palette missing or empty'
+      for name in omniwm-monitors omniwm-agents omniwm-calendar; do
+        launchctl print "gui/$(id -u)/com.nicknisi.$name" 2>/dev/null | grep 'state = running' >/dev/null ||
+          fail "LaunchAgent com.nicknisi.$name not running"
+      done
+    fi
     unset REX_SERVER REX_BLOCK
     rex=$(command -v rex || echo "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex")
     init="$HOME/.config/rex/init.lua"

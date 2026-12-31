@@ -1,0 +1,4 @@
+[dotfiles]
+"~/.config/aerospace" = "config/aerospace"
+"~/.config/rex" = "config/rex"
+"~/.config/rift" = "config/rift"
