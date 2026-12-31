@@ -27,7 +27,7 @@ These are my actual dotfiles, not a starter kit. I use them on Apple Silicon mac
 Run this on a Mac:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nicknisi/dotfiles/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/zuhaibz/dotfiles/main/install.sh | bash
 ```
 
 The installer checks for Git, clones this repository, installs Mise, and bootstraps the machine, then explicitly applies the dotfile links. On a Mac without the Xcode Command Line Tools, the first run opens Apple's installer and stops. Run the command again after the tools finish installing.
@@ -36,7 +36,7 @@ The bootstrap expects:
 
 - on macOS, Apple Silicon Homebrew paths under `/opt/homebrew`
 - on my Arch desktop, Git and an AUR helper (`yay` or `paru`) for missing AUR packages
-- a working GitHub SSH key for the additional repositories declared in `[bootstrap.repos]`
+- a working GitHub SSH key for this fork and the additional repositories declared in `[bootstrap.repos]`
 
 After the install, open a new login shell and configure the machine-local Git identity:
 
@@ -49,7 +49,7 @@ The Git task asks for a name, email, and GitHub username, then writes `~/.gitcon
 ### Preview the install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nicknisi/dotfiles/main/install.sh | bash -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/zuhaibz/dotfiles/main/install.sh | bash -s -- --dry-run
 ```
 
 Set `NO_COLOR=1` for plain output.
@@ -63,7 +63,7 @@ These are the equivalent first-run steps for a Mac with the default checkout loc
 ```bash
 xcode-select --install # only when Git is missing
 
-git clone https://github.com/nicknisi/dotfiles.git ~/Developer/dotfiles
+git clone git@github.com:zuhaibz/dotfiles.git ~/Developer/dotfiles
 curl -fsSL https://mise.run | sh
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 

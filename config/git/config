@@ -172,10 +172,7 @@
     extendRegexp = true
     lineNumber = true
 [credential]
-    # macOS default. Linux has no osxkeychain, so it resets this and
-    # sets libsecret in ~/.gitconfig-local, which is included last (below)
-    # and therefore wins. Keeping the include last is what lets a
-    # machine-local file override any tracked default, not just add to it.
+    # On other platforms, reset this helper and choose a local one in ~/.gitconfig-local.
     helper = osxkeychain
 [rebase]
     instructionFormat = "[%an - %ar] %s"
@@ -186,12 +183,19 @@
     # Missing includes are ignored before `theme` has run for the first time.
     path = ~/.local/state/theme/current/theme/delta.gitconfig
 
-    # A local gitconfig, outside of version control.
-    # If the file doesn't exist it is silently ignored
-    path = ~/.gitconfig-local
 [credential "https://github.com"]
 	helper = 
 	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[include]
+    # Keep local overrides last, including host-specific credential helpers.
+    path = ~/.gitconfig-local
