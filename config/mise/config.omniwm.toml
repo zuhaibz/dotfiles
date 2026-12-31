@@ -1,0 +1,7 @@
+[bootstrap.hooks.post-packages]
+run = """
+  if [ "$(uname -s)" = Darwin ]; then
+    repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+    sh "$repo/config/mise/bootstrap-macos.sh" "$repo"
+  fi
+"""

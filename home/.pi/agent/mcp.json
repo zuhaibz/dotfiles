@@ -1,0 +1,66 @@
+{
+  "mcpServers": {
+    "riker": {
+      "url": "http://127.0.0.1:4319/mcp",
+      "headers": {
+        "Authorization": "Bearer vqkyLkEHL2pPdwgupAbfWvECZ3XFO3zk5o9LjXaquZA"
+      }
+    },
+    "sessions": {
+      "command": "/Users/nicknisi/.local/share/mise/installs/github-nicknisi-sessions/latest/sessions",
+      "args": [
+        "--mcp"
+      ],
+      "cwd": "~/Developer/sessions",
+      "type": "stdio"
+    },
+    "todoist": {
+      "url": "https://ai.todoist.net/mcp"
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp"
+    },
+    "granola": {
+      "url": "https://mcp.granola.ai/mcp"
+    },
+    "excalidraw": {
+      "url": "https://api.excalidraw.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EXCALIDRAW_API_TOKEN}"
+      }
+    },
+    "xapi": {
+      "command": "xurl",
+      "args": [
+        "--app",
+        "nicknisi-x-mcp",
+        "mcp",
+        "https://api.x.com/mcp"
+      ],
+      "description": "X (Twitter) API acting as Nick: search posts, users, timelines, bookmarks, trends, news, Articles",
+      "enabled": false
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "slack-workos": {
+      "url": "https://mcp.slack.com/mcp",
+      "oauth": {
+        "clientId": "387624527059.11624337656930",
+        "callbackUrl": "http://localhost:8787/callback"
+      }
+    },
+    "google-services": {
+      "command": "/Users/nicknisi/.local/bin/pi-google-services",
+      "args": [
+        "serve"
+      ]
+    },
+    "nurb": {
+      "url": "http://127.0.0.1:7373/mcp",
+      "headers": {
+        "Authorization": "Bearer zA8NEW2D0QU7Yax7DKDqkOAnHtPflRYL"
+      }
+    }
+  }
+}

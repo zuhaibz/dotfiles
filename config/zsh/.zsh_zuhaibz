@@ -1,0 +1,15 @@
+# Loaded after upstream plugins and before machine-local overrides.
+zfetch zsh-users/zsh-completions
+zfetch zsh-users/zsh-history-substring-search
+zfetch robbyrussell/oh-my-zsh lib/git.zsh
+zfetch robbyrussell/oh-my-zsh plugins/git/git.plugin.zsh
+zfetch b4b4r07/cli-finder
+
+# Match the typed prefix, even when the terminal uses application cursor keys.
+bindkey '^[[A' history-beginning-search-backward
+bindkey '^[[B' history-beginning-search-forward
+bindkey '^[OA' history-beginning-search-backward
+bindkey '^[OB' history-beginning-search-forward
+
+# Keep the merge guard in front of gh even when Mise reorders PATH.
+gh() { "$DOTFILES/bin/gh" "$@"; }

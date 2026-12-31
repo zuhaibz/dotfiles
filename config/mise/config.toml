@@ -1,8 +1,237 @@
 [tools]
+# languages / runtimes
 node = "26"
-python = "3.14.4"
-"npm:@mariozechner/pi-coding-agent" = "latest"
+python = "3.14.7"
+pnpm = "latest"
+bun = "latest"
+deno = "latest"
+lua = "latest"
+go = "latest"
+tree-sitter = "latest"
+
+# clis
+1password-cli = "latest"
+claude-code = "latest"
+codex = "latest"
+
+# npm packages
+"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:@nicknisi/secondlook" = { version = "latest", allow_low_downloads = true }
 "npm:wrangler" = "latest"
+"npm:cf" = "latest"
+"npm:greptile" = "latest"
+"npm:workos" = "latest"
+
+# dev tools
+bat = "latest"
+delta = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+github-cli = "latest"
+glow = "latest"
+gum = "latest"
+jq = "latest"
+lazygit = "latest"
+neovim = "latest"
+ripgrep = "latest"
+shellcheck = "latest"
+starship = "latest"
+stylua = "latest"
+tmux = "latest"
+zoxide = "latest"
+superfile = "latest"
+
+# git
+"github:nicknisi/diffdad" = "latest"
+"github:nicknisi/fleet" = "latest"
+"github:nicknisi/tm" = "latest"
+"github:nicknisi/sessions" = "latest"
+uv = "0.12.12"
+ast-grep = "latest"
+ruby = "latest"
+"npm:@googleworkspace/cli" = "latest"
+just = "latest"
+
+[bootstrap.packages]
+"brew:git-lfs" = { version = "latest", os = "macos" }
+"brew:cmake" = { version = "latest", os = "macos" }
+"brew:bc" = { version = "latest", os = "macos" }
+# core utilities newer than what macOS ships
+"brew:bash" = { version = "latest", os = "macos" }
+"brew:git" = { version = "latest", os = "macos" }        # mise has no git backend, this is the only source
+"brew:zsh" = { version = "latest", os = "macos" }        # newer than system /bin/zsh; see [bootstrap.user]
+"brew:grep" = { version = "latest", os = "macos" }
+"brew:vim" = { version = "latest", os = "macos" }
+
+# no mise backend: linux-only builds, perl scripts, or source-only releases
+"brew:btop" = { version = "latest", os = "macos" }       # a top alternative (aqua:btop is linux-only)
+"brew:chafa" = { version = "latest", os = "macos" }      # wallpaper previews in `theme`
+"brew:cloc" = { version = "latest", os = "macos" }       # lines of code counter
+"brew:entr" = { version = "latest", os = "macos" }       # file watcher / command runner
+"brew:fswatch" = { version = "latest", os = "macos" }    # fs event watcher
+"brew:gnupg" = { version = "latest", os = "macos" }      # GPG
+"brew:highlight" = { version = "latest", os = "macos" }  # code syntax highlighting
+"brew:tree" = { version = "latest", os = "macos" }       # pretty-print directory contents
+"brew:wdiff" = { version = "latest", os = "macos" }      # word differences in text files
+"brew:wget" = { version = "latest", os = "macos" }       # internet file retriever
+
+# macOS only
+"brew:noti" = { os = "macos" }                      # notifications from scripts
+"brew:trash" = { os = "macos" }                     # rm, but to the trash
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:wezterm" = { os = "macos" }
+"brew-cask:font-symbols-only-nerd-font" = { os = "macos" }
+"brew-cask:font-monaspace" = { os = "macos" }
+
+# Login shell. /bin/zsh works on both platforms: macOS ships zsh there, and
+# on Arch /bin is a symlink to /usr/bin. Mise appends it to /etc/shells if
+# missing, then runs chsh (mise bootstrap user apply). Absolute path required.
+[bootstrap.user]
+login_shell = "/bin/zsh"
+
+# mise's brew: packages need Homebrew present first.
+[bootstrap.hooks.pre-packages]
+run = """
+  if [ "$(uname)" = "Darwin" ]; then
+    mise run install-homebrew
+  fi
+"""
+
+[tasks.install-homebrew]
+description = "Install homebrew onto the system."
+run = """
+  if command -v brew >/dev/null 2>&1; then
+    echo "homebrew already installed at $(brew --prefix)"
+    exit 0
+  fi
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+"""
+
+# `mise bootstrap` runs this after [tools] are installed.
+[tasks.bootstrap]
+description = "Register repo-local Git filters."
+run = """
+  # DOTFILES_DIR/DOTFILES come from zshenv; fall back to the canonical dev
+  # dir when absent (install.sh aligns both names on every machine)
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+
+  echo "==> git filters"
+  git -C "$repo" config filter.pi-settings.clean "jq 'del(.lastChangelogVersion, .extensionChangelogVersions)'"
+  git -C "$repo" config filter.pi-settings.required false
+"""
+
+[tasks.setup-git]
+description = "Configure the local Git identity for this machine."
+run = """
+  default_name="$(git config --global --includes --get user.name || true)"
+  default_email="$(git config --global --includes --get user.email || true)"
+  default_github="$(git config --global --includes --get github.user || true)"
+
+  printf "Name [%s]: " "$default_name"
+  IFS= read -r name
+  printf "Email [%s]: " "$default_email"
+  IFS= read -r email
+  printf "GitHub username [%s]: " "$default_github"
+  IFS= read -r github
+
+  name="${name:-$default_name}"
+  email="${email:-$default_email}"
+  github="${github:-$default_github}"
+  if [ -z "$name" ] || [ -z "$email" ] || [ -z "$github" ]; then
+    echo "Name, email, and GitHub username are required." >&2
+    exit 1
+  fi
+
+  git config --file "$HOME/.gitconfig-local" user.name "$name"
+  git config --file "$HOME/.gitconfig-local" user.email "$email"
+  git config --file "$HOME/.gitconfig-local" github.user "$github"
+  echo "Wrote $HOME/.gitconfig-local"
+"""
+
+[tasks."update:system"]
+description = "Update system packages: Homebrew, and pacman/AUR on Arch."
+run = """
+  if command -v brew >/dev/null 2>&1; then
+    brew update && brew upgrade
+  fi
+  if command -v pacman >/dev/null 2>&1; then
+    # --sudoloop keeps sudo fresh through long AUR builds
+    aur_helper="$(command -v yay || command -v paru || true)"
+    if [ -n "$aur_helper" ]; then
+      "$aur_helper" -Syu --noconfirm --sudoloop
+    else
+      sudo pacman -Syu --noconfirm
+    fi
+  fi
+"""
+
+[tasks."update:tools"]
+description = "Update mise, managed tools, uv tools, and Pi extensions."
+run = """
+  echo "==> mise"
+  # self-update only applies to the standalone installer, not a brew install
+  case "$(command -v mise)" in */homebrew/*) ;; *) mise self-update -y ;; esac
+  mise upgrade
+
+  echo "==> uv"
+  command -v uv >/dev/null 2>&1 && uv tool upgrade --all
+
+  echo "==> pi extensions"
+  pi update --extensions
+"""
+
+[tasks."update:plugins"]
+description = "Update Neovim and zsh plugins."
+run = """
+  echo "==> neovim"
+  nvim --headless '+Lazy! sync' +qa
+
+  echo "==> zsh plugins"
+  # zfetch's plugin map is built by .zshrc, so read it from an interactive zsh
+  zsh -ic 'for k in ${(k)plugins}; do echo "$plugins[$k]"; done' |
+  while read -r dir; do
+    git -C "$dir" pull --quiet --recurse-submodules && echo "  $(basename "$dir")"
+  done
+"""
+
+[tasks."update:dotfiles"]
+description = "Fast-forward this repository when it is on main."
+run = """
+  # global config, so MISE_PROJECT_ROOT is wherever you're standing
+  # DOTFILES_DIR/DOTFILES come from zshenv; fall back to the canonical dev
+  # dir when absent (install.sh aligns both names on every machine)
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+  if [ "$(git -C "$repo" symbolic-ref --short HEAD)" = "main" ]; then
+    git -C "$repo" pull --ff-only origin main
+  else
+    echo "not on main, skipping"
+  fi
+
+  echo "==> pi doctor"
+  "$repo/bin/pi-doctor"
+"""
+
+[tasks."update:all"]
+description = "Update system packages, tools, plugins, and this repository, showing only what changed."
+# runs each update:* task quietly; run one directly for its full output
+run = '"${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}/bin/update-all"'
+
+# [dotfiles] lives in the repo-root mise.toml, NOT here: its sources are
+# relative to the declaring file's directory, so from the global config they'd
+# resolve against ~/.config (through the ~/.config/mise symlink) instead of the
+# repo. From the repo-root mise.toml they resolve against the clone itself,
+# wherever it lives. Run dotfiles commands from inside the repo:
+#   mise bootstrap dotfiles status|diff|apply
 
 [settings]
 idiomatic_version_file_enable_tools = ["terraform", "node"]
+minimum_release_age_excludes = [
+  "npm:@earendil-works/pi-coding-agent",
+  "npm:@nicknisi/secondlook",
+  "github:nicknisi/diffdad",
+  "github:nicknisi/fleet",
+  "github:nicknisi/tm",
+  "github:nicknisi/sessions",
+  "claude-code",
+]

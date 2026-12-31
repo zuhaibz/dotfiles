@@ -1,0 +1,95 @@
+[bootstrap.packages]
+"pacman:git-lfs" = { version = "latest", os = "linux" }
+"pacman:cmake" = { version = "latest", os = "linux" }
+"pacman:bc" = { version = "latest", os = "linux" }
+"pacman:adwaita-icon-theme" = { version = "latest", os = "linux" }
+"pacman:awww" = { version = "latest", os = "linux" }
+"pacman:batsignal" = { version = "latest", os = "linux" }
+"pacman:bluez" = { version = "latest", os = "linux" }
+"pacman:bluez-utils" = { version = "latest", os = "linux" }
+"pacman:brightnessctl" = { version = "latest", os = "linux" }
+"pacman:btop" = { version = "latest", os = "linux" }
+"pacman:chafa" = { version = "latest", os = "linux" } # wallpaper previews in `theme`
+"pacman:cloc" = { version = "latest", os = "linux" }
+"pacman:cliphist" = { version = "latest", os = "linux" }
+"pacman:file" = { version = "latest", os = "linux" }
+"pacman:ghostty" = { version = "latest", os = "linux" }
+"pacman:grim" = { version = "latest", os = "linux" }
+"pacman:hypridle" = { version = "latest", os = "linux" }
+"pacman:hyprland" = { version = "latest", os = "linux" }
+"pacman:hyprlock" = { version = "latest", os = "linux" }
+"pacman:hyprpolkitagent" = { version = "latest", os = "linux" }
+"pacman:hyprsunset" = { version = "latest", os = "linux" }
+"pacman:imagemagick" = { version = "latest", os = "linux" }
+"pacman:kimageformats" = { version = "latest", os = "linux" } # AVIF wallpapers on the quickshell lock screen
+"pacman:libavif" = { version = "latest", os = "linux" } # kimageformats loads it for AVIF
+"pacman:libheif" = { version = "latest", os = "linux" } # imagemagick loads it for AVIF thumbnails
+"pacman:libnotify" = { version = "latest", os = "linux" }
+"pacman:luajit" = { version = "latest", os = "linux" } # launcher helpers
+"pacman:nautilus" = { version = "latest", os = "linux" }
+"pacman:networkmanager" = { version = "latest", os = "linux" }
+"pacman:noto-fonts-emoji" = { version = "latest", os = "linux" }
+"pacman:otf-monaspace" = { version = "latest", os = "linux" }
+"pacman:pacman-contrib" = { version = "latest", os = "linux" } # paccache
+"pacman:pipewire" = { version = "latest", os = "linux" }
+"pacman:pipewire-pulse" = { version = "latest", os = "linux" }
+"pacman:playerctl" = { version = "latest", os = "linux" }
+"pacman:plymouth" = { version = "latest", os = "linux" }
+"pacman:power-profiles-daemon" = { version = "latest", os = "linux" }
+"pacman:quickshell" = { version = "latest", os = "linux" }
+"pacman:rtkit" = { version = "latest", os = "linux" } # realtime scheduling for pipewire
+"pacman:slurp" = { version = "latest", os = "linux" }
+"pacman:swappy" = { version = "latest", os = "linux" }
+"pacman:tailscale" = { version = "latest", os = "linux" }
+"pacman:ttf-nerd-fonts-symbols" = { version = "latest", os = "linux" }
+"pacman:udiskie" = { version = "latest", os = "linux" }
+"pacman:upower" = { version = "latest", os = "linux" }
+"pacman:uwsm" = { version = "latest", os = "linux" }
+"pacman:vim" = { version = "latest", os = "linux" }
+"pacman:wf-recorder" = { version = "latest", os = "linux" }
+"pacman:wireplumber" = { version = "latest", os = "linux" }
+"pacman:wl-clipboard" = { version = "latest", os = "linux" }
+"pacman:wtype" = { version = "latest", os = "linux" }
+"pacman:xdg-desktop-portal-hyprland" = { version = "latest", os = "linux" }
+"pacman:xdg-utils" = { version = "latest", os = "linux" }
+"pacman:zsh" = { version = "latest", os = "linux" }
+
+# Linux system services used by the desktop session.
+[bootstrap.services.NetworkManager]
+state = "running"
+enabled = true
+
+[bootstrap.services.bluetooth]
+state = "running"
+enabled = true
+
+[bootstrap.services."power-profiles-daemon"]
+state = "running"
+enabled = true
+
+[bootstrap.services.tailscaled]
+state = "running"
+enabled = true
+
+# Weekly trim of /var/cache/pacman/pkg to the last 3 versions of each package,
+# which keeps enough old kernels around to downgrade from.
+[bootstrap.services."paccache.timer"]
+state = "running"
+enabled = true
+
+# NetworkManager runs this on each connection to set the time zone from the
+# network's location.
+[bootstrap.files."/etc/NetworkManager/dispatcher.d/10-timezone"]
+os = "linux"
+source = "./files/etc/NetworkManager/dispatcher.d/10-timezone"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.hooks.post-packages]
+run = """
+  repo="${DOTFILES_DIR:-${DOTFILES:-$HOME/Developer/dotfiles}}"
+  if command -v pacman >/dev/null; then
+    sh "$repo/config/mise/bootstrap-arch.sh"
+  fi
+"""

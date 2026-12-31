@@ -1,8 +1,30 @@
 #!/usr/bin/env bash
 
-if [[ "$*" == *"pr merge" ]]; then
-  echo "🚫 Blocked: merging requries human approval."
-  exit 1
+previous=
+for arg in "$@"; do
+  if [[ "$previous" == pr && "$arg" == merge ]]; then
+    echo "Blocked: merging requires human approval." >&2
+    exit 1
+  fi
+  previous=$arg
+done
+
+# An activated Mise installation exposes gh on PATH. Skip this wrapper
+# even if it is linked into multiple directories.
+IFS=: read -r -a dirs <<< "$PATH"
+for dir in "${dirs[@]}"; do
+  if [[ -n "$dir" && -x "$dir/gh" && ! -d "$dir/gh" && ! "$dir/gh" -ef "$0" ]]; then
+    exec "$dir/gh" "$@"
+  fi
+done
+
+# Non-interactive shells may have the manager but no activated tools.
+if command -v mise >/dev/null && cli=$(mise which gh 2>/dev/null) && [[ -x "$cli" && ! "$cli" -ef "$0" ]]; then
+  exec "$cli" "$@"
+fi
+if command -v brew >/dev/null && prefix=$(brew --prefix 2>/dev/null) && [[ -x "$prefix/bin/gh" && ! "$prefix/bin/gh" -ef "$0" ]]; then
+  exec "$prefix/bin/gh" "$@"
 fi
 
-exec "$(brew --prefix)/bin/gh" "$@"
+echo "gh: GitHub CLI not found. Install github-cli with Mise or gh with Homebrew." >&2
+exit 127

@@ -8,7 +8,7 @@ return {
     ---@type snacks.Config
     opts = {
       bigfile = { enabled = true },
-      dashboard = { enabled = true },
+      image = { enabled = true },
       input = { enabled = true },
       notifier = {
         enabled = true,
@@ -143,15 +143,29 @@ return {
         desc = "Prev Reference",
         mode = { "n", "t" },
       },
-      {
-        "<leader>N",
-        desc = "Neovim News",
-        function()
-          Snacks.win()
-        end,
-      },
     },
+    config = function(_, opts)
+      -- The SNACKS_GHOSTTY override set in init only fixes env classification;
+      -- terminal.env() still runs detect() first, whose XTVERSION query reply
+      -- leaks into the buffer as keystrokes under extended-keys "always"
+      -- (folke/snacks.nvim#2332). Pre-seed the result so no query is sent.
+      if vim.env.SNACKS_GHOSTTY == "true" then
+        require("snacks.image.terminal")._terminal = { terminal = "ghostty", version = "" }
+      end
+      require("snacks").setup(opts)
+    end,
     init = function()
+      -- snacks.image can't identify the outer terminal from inside tmux when
+      -- extended-keys is "always": its detection workaround only matches "on"
+      -- (folke/snacks.nvim#2332), so the ghostty query times out. Resolve the
+      -- client terminal via tmux and use snacks' documented env override.
+      if vim.env.TMUX and not vim.env.SNACKS_GHOSTTY then
+        local out = vim.fn.system({ "tmux", "display-message", "-p", "#{client_termname}" })
+        if vim.v.shell_error == 0 and out:find("ghostty") then
+          vim.env.SNACKS_GHOSTTY = "true"
+        end
+      end
+
       vim.api.nvim_create_autocmd("User", {
         pattern = "VeryLazy",
         callback = function()

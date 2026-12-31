@@ -1,27 +1,308 @@
 {
-  "defaultProvider": "anthropic",
-  "theme": "catppuccin-mocha",
-  "quietStartup": true,
-  "hideThinkingBlock": true,
-  "lastChangelogVersion": "0.80.10",
-  "skills": [
-    "~/.claude/skills",
-    "~/Developer/claude-plugins/plugins/consultant/skills",
-    "~/Developer/claude-plugins/plugins/content/skills",
-    "~/Developer/claude-plugins/plugins/essentials/skills",
-    "~/Developer/claude-plugins/plugins/meta/skills"
+  "compaction": {
+    "enabled": true,
+    "keepRecentTokens": 30000,
+    "modelOverrides": {
+      "anthropic/claude-fable-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-fable-5-1": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-fable-5-2": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-haiku-5-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-4-6": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-4-7": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-4-8": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-5-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-opus-5-6": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-sonnet-4-6": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-sonnet-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-sonnet-5-5": {
+        "reserveTokens": 400000
+      },
+      "anthropic/claude-sonnet-5-6": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-fable-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-fable-5-1": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-fable-5-2": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-haiku-5-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-4-6": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-4-7": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-4-8": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-5-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-opus-5-6": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-sonnet-4-6": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-sonnet-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-sonnet-5-5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/claude-sonnet-5-6": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/gpt-4.1": {
+        "reserveTokens": 447576
+      },
+      "cloudflare-ai-gateway/gpt-4.1-mini": {
+        "reserveTokens": 447576
+      },
+      "cloudflare-ai-gateway/gpt-5.4": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/gpt-5.4-pro": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/gpt-5.5": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/gpt-5.5-pro": {
+        "reserveTokens": 400000
+      },
+      "cloudflare-ai-gateway/gpt-5.6-luna": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-5.6-sol": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-5.6-terra": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6-astra": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6-luna": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6-sol": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6.1-sol": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6.1-terra": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6.2-astra": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6.2-sol": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/gpt-6.3-astra": {
+        "reserveTokens": 64000
+      },
+      "cloudflare-ai-gateway/grok-4.5": {
+        "reserveTokens": 82384
+      },
+      "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1214": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-ai-gateway/workers-ai/@cf/thinkingmachines/inkling-2-small": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-2.5-flash": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-2.5-flash-lite": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-2.5-pro": {
+        "reserveTokens": 864576
+      },
+      "cloudflare-google/gemini-3.1-flash-lite": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-3.5-flash": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-3.5-flash-lite": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-3.6-flash": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-3.7-flash": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-3.8-flash": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-4-argon": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-4-carbon": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-4-hydrogen": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-4-neon": {
+        "reserveTokens": 448576
+      },
+      "cloudflare-google/gemini-helium": {
+        "reserveTokens": 448576
+      },
+      "openai-codex/gpt-5.6-luna": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-5.6-sol": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-5.6-terra": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6-astra": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6-luna": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6-sol": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6.1-sol": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6.1-terra": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6.2-astra": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6.2-sol": {
+        "reserveTokens": 64000
+      },
+      "openai-codex/gpt-6.3-astra": {
+        "reserveTokens": 64000
+      }
+    },
+    "reserveTokens": 16384
+  },
+  "defaultModel": "gemini-4-neon",
+  "defaultThinkingLevel": "xhigh",
+  "defaultProvider": "cloudflare-google",
+  "defaultTools": [
+    "+codemode",
+    "+tool_search"
   ],
-  "defaultThinkingLevel": "high",
-  "enabledModels": [
-    "openai-codex/gpt-5.5",
-    "baseten/moonshotai/Kimi-K2.5",
-    "anthropic/claude-opus-4-7"
-  ],
+  "editorPaddingX": 1,
+  "hideThinkingBlock": false,
+  "markdown": {
+    "showLinkUrls": true
+  },
+  "outputPad": 1,
   "packages": [
-    "npm:pi-subagents",
-    "git:github.com/ghoseb/pi-askuserquestion",
+    {
+      "source": "git:github.com/DietrichGebert/ponytail",
+      "skills": [
+        "skills/ponytail"
+      ]
+    },
+    "npm:@ff-labs/pi-fff",
+    "npm:@injaneity/pi-computer-use",
+    "npm:@jordyvanvorselen/pi-monitor",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@nicknisi/pi-adr",
+    "npm:@nicknisi/pi-agent-urls",
+    "npm:@nicknisi/pi-answer",
+    "npm:@nicknisi/pi-artifacts",
+    "npm:@nicknisi/pi-ask-user-question",
+    "npm:@nicknisi/pi-ast-grep",
+    "npm:@nicknisi/pi-be-delusional",
+    "npm:@nicknisi/pi-backtick-guard",
+    "npm:@nicknisi/pi-btw",
+    "npm:@nicknisi/pi-codesearch",
+    "npm:@nicknisi/pi-compact-tools",
+    "npm:@nicknisi/pi-video",
+    "npm:@nicknisi/pi-composer",
+    "npm:@nicknisi/pi-fast",
+    "npm:@nicknisi/pi-handoff",
+    "npm:@nicknisi/pi-header",
+    "npm:@nicknisi/pi-heads-up",
+    "npm:@nicknisi/pi-llm-council",
+    "npm:@nicknisi/pi-model-switch",
+    "npm:@nicknisi/pi-orchestrate",
+    "npm:@nicknisi/pi-pin-last-prompt",
+    "npm:@nicknisi/pi-recap",
+    "npm:@nicknisi/pi-relay",
+    "npm:@nicknisi/pi-save-md",
+    "npm:@nicknisi/pi-session-name",
+    "npm:@nicknisi/pi-sidepulse",
+    "npm:@nicknisi/pi-stash",
+    "npm:@nicknisi/pi-subagents",
+    "npm:@nicknisi/pi-turn-timer",
+    "npm:@nicknisi/pi-workflows",
+    "npm:pi-better",
+    "npm:pi-context-view",
     "npm:pi-prompt-template-model",
-    "../../Developer/claude-plugins"
+    "npm:pi-simplify",
+    "npm:pi-web-access",
+    "git:github.com/nicknisi/skills",
+    "npm:@nicknisi/secondlook",
+    "npm:@fitchmultz/pi-apply-edits"
   ],
-  "defaultModel": "claude-sonnet-4-6"
+  "quietStartup": true,
+  "theme": "system",
+  "tuiMode": "fullscreen",
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "radiusIntroShown": true,
+  "deviceId": "fa4c10b1-7e53-4348-bc6a-ba3d061bcc63"
 }

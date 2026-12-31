@@ -1,0 +1,26 @@
+# macOS preferences.
+[bootstrap.macos.finder]
+show_all_files = false
+show_pathbar = true
+show_status_bar = true
+
+[bootstrap.macos.keyboard]
+key_repeat = 1
+initial_key_repeat = 15
+press_and_hold = false
+
+[bootstrap.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.macos.defaults]
+NSGlobalDomain = { AppleShowAllExtensions = true, NSNavPanelExpandedStateForSaveMode = true, AppleKeyboardUIMode = 3, AppleFontSmoothing = 2, NSWindowShouldDragOnGesture = true }
+"com.apple.finder" = { FXDefaultSearchScope = "SCcf" }
+
+# Restart apps to apply defaults and unhide the user Library.
+[bootstrap.hooks.post-defaults]
+run = """
+  if [ "$(uname)" = "Darwin" ]; then
+    chflags nohidden ~/Library
+    for app in Safari Finder Dock Mail SystemUIServer; do killall "$app" 2>/dev/null || true; done
+  fi
+"""

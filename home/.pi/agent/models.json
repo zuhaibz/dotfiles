@@ -1,30 +1,1915 @@
 {
   "providers": {
-    "baseten": {
-      "baseUrl": "https://inference.baseten.co/v1",
-      "api": "openai-completions",
-      "apiKey": "BASETEN_API_KEY",
+    "cloudflare-ai-gateway": {
+      "modelOverrides": {
+        "claude-fable-5-1": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-haiku-5-5": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-opus-5": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-opus-5-5": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-opus-5-6": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-sonnet-5-5": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "claude-sonnet-5-6": {
+          "compat": {
+            "supportsMidConvoEffort": true
+          }
+        },
+        "gpt-5.6-luna": {
+          "contextWindow": 320000
+        },
+        "gpt-5.6-sol": {
+          "contextWindow": 320000
+        },
+        "gpt-5.6-terra": {
+          "contextWindow": 320000
+        },
+        "gpt-6-astra": {
+          "contextWindow": 320000
+        },
+        "gpt-6-luna": {
+          "contextWindow": 320000
+        },
+        "gpt-6-sol": {
+          "contextWindow": 320000
+        },
+        "gpt-6.1-sol": {
+          "contextWindow": 320000
+        },
+        "gpt-6.1-terra": {
+          "contextWindow": 320000
+        },
+        "gpt-6.2-astra": {
+          "contextWindow": 320000
+        },
+        "gpt-6.2-sol": {
+          "contextWindow": 320000
+        },
+        "gpt-6.3-astra": {
+          "contextWindow": 320000
+        }
+      },
       "models": [
         {
-          "id": "moonshotai/Kimi-K2.5",
-          "name": "Kimi K2.5 (Baseten)",
-          "reasoning": true,
-          "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 32768,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/grok",
           "compat": {
-            "maxTokensField": "max_tokens",
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsReasoningEffort": false
+            "supportsLongCacheRetention": false
+          },
+          "contextWindow": 266384,
+          "cost": {
+            "cacheRead": 0.3,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 6,
+            "tiers": [
+              {
+                "cacheRead": 0.6,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 12
+              }
+            ]
+          },
+          "id": "grok-4.5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 500000,
+          "name": "Grok 4.5",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "api": "anthropic-messages",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/anthropic",
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "sendSessionAffinityHeaders": true,
+            "supportsMidConvoEffort": true
+          },
+          "contextWindow": 1000000,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 10,
+            "input": 8,
+            "output": 40
+          },
+          "id": "claude-fable-5-2",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 128000,
+          "name": "Claude Fable 5.2",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "api": "anthropic-messages",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/custom-fireworks-ai",
+          "compat": {
+            "allowEmptySignature": true,
+            "forceAdaptiveThinking": true,
+            "sendSessionAffinityHeaders": true,
+            "supportsCacheControlOnTools": false,
+            "supportsEagerToolInputStreaming": false,
+            "supportsLongCacheRetention": false
+          },
+          "contextWindow": 1000000,
+          "cost": {
+            "cacheRead": 0.006,
+            "cacheWrite": 0,
+            "input": 0.3,
+            "output": 1.2
+          },
+          "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 384000,
+          "name": "DeepSeek V4.1 Flash 1017 Ultrafast",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": null,
+            "minimal": null,
+            "off": "none",
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsStrictMode": true
+          },
+          "contextWindow": 400000,
+          "cost": {
+            "cacheRead": 0.5,
+            "cacheWrite": 0,
+            "input": 5,
+            "output": 30
+          },
+          "id": "chat-latest",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "Chat Latest",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 400000,
+          "cost": {
+            "cacheRead": 0.175,
+            "cacheWrite": 0,
+            "input": 1.75,
+            "output": 14
+          },
+          "id": "gpt-5.2",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-5.2",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 400000,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 21,
+            "output": 168
+          },
+          "id": "gpt-5.2-pro",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-5.2 Pro",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": null,
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 400000,
+          "cost": {
+            "cacheRead": 0.175,
+            "cacheWrite": 0,
+            "input": 1.75,
+            "output": 14
+          },
+          "id": "gpt-5.3-codex",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-5.3 Codex",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 1,
+            "cacheWrite": 0,
+            "input": 10,
+            "output": 50,
+            "tiers": [
+              {
+                "cacheRead": 2,
+                "cacheWrite": 0,
+                "input": 20,
+                "inputTokensAbove": 272000,
+                "output": 75
+              }
+            ]
+          },
+          "id": "gpt-6-astra-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6 Astra Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.01,
+            "cacheWrite": 0.125,
+            "input": 0.1,
+            "output": 0.5,
+            "tiers": [
+              {
+                "cacheRead": 0.02,
+                "cacheWrite": 0.25,
+                "input": 0.2,
+                "inputTokensAbove": 272000,
+                "output": 0.75
+              }
+            ]
+          },
+          "id": "gpt-6-luna-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6 Luna Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 10,
+            "tiers": [
+              {
+                "cacheRead": 0.2,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 272000,
+                "output": 15
+              }
+            ]
+          },
+          "id": "gpt-6.1-sol-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.1 Sol Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.05,
+            "cacheWrite": 1.25,
+            "input": 1,
+            "output": 5,
+            "tiers": [
+              {
+                "cacheRead": 0.1,
+                "cacheWrite": 2.5,
+                "input": 2,
+                "inputTokensAbove": 272000,
+                "output": 7.5
+              }
+            ]
+          },
+          "id": "gpt-6.1-terra-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.1 Terra Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.4,
+            "cacheWrite": 10,
+            "input": 8,
+            "output": 40,
+            "tiers": [
+              {
+                "cacheRead": 0.8,
+                "cacheWrite": 20,
+                "input": 16,
+                "inputTokensAbove": 272000,
+                "output": 60
+              }
+            ]
+          },
+          "id": "gpt-6.2-astra-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.2 Astra Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5,
+            "input": 2,
+            "output": 10,
+            "tiers": [
+              {
+                "cacheRead": 0.2,
+                "cacheWrite": 5,
+                "input": 4,
+                "inputTokensAbove": 272000,
+                "output": 15
+              }
+            ]
+          },
+          "id": "gpt-6.2-sol-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.2 Sol Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "openai-responses",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/openai",
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsStrictMode": true
+          },
+          "contextWindow": 1050000,
+          "cost": {
+            "cacheRead": 0.4,
+            "cacheWrite": 10,
+            "input": 8,
+            "output": 40,
+            "tiers": [
+              {
+                "cacheRead": 0.8,
+                "cacheWrite": 20,
+                "input": 16,
+                "inputTokensAbove": 272000,
+                "output": 60
+              }
+            ]
+          },
+          "id": "gpt-6.3-astra-healthcare",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "GPT-6.3 Astra Healthcare",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/anthropic",
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "sendSessionAffinityHeaders": true,
+            "supportsTemperature": false
+          },
+          "contextWindow": 1000000,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 5,
+            "input": 4,
+            "output": 20
+          },
+          "id": "claude-opus-5-6",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "Claude Opus 5.6",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://gateway.ai.cloudflare.com/v1/{CLOUDFLARE_ACCOUNT_ID}/{CLOUDFLARE_GATEWAY_ID}/anthropic",
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "sendSessionAffinityHeaders": true,
+            "supportsTemperature": false
+          },
+          "contextWindow": 1000000,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5,
+            "input": 2,
+            "output": 10
+          },
+          "id": "claude-sonnet-5-6",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            }
+          },
+          "maxTokens": 128000,
+          "name": "Claude Sonnet 5.6",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max",
+            "off": null,
+            "xhigh": "xhigh"
           }
         }
       ]
     },
-    "anthropic": {
+    "cloudflare-google": {
+      "api": "google-generative-ai",
+      "apiKey": "cf-gateway",
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1/472017f2a442123c9f8f9da2bb39e5e8/workos/google-ai-studio/v1beta",
+      "headers": {
+        "cf-aig-authorization": "!printf 'Bearer %s' \"$(jq -r '.\"cloudflare-ai-gateway\".key' ~/.pi/agent/auth.json)\""
+      },
+      "models": [
+        {
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 10
+          },
+          "id": "gemini-4-carbon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 32768,
+          "name": "Gemini 4 Carbon",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 12,
+            "tiers": [
+              {
+                "cacheRead": 0.4,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 18
+              }
+            ]
+          },
+          "id": "deep-research-max-preview-04-2026",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Deep Research Max Preview (Apr-21-2026)",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 12,
+            "tiers": [
+              {
+                "cacheRead": 0.4,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 18
+              }
+            ]
+          },
+          "id": "deep-research-preview-04-2026",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Deep Research Preview (Apr-21-2026)",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "id": "gemini-2.5-flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 2.5 Flash",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.01,
+            "cacheWrite": 0,
+            "input": 0.1,
+            "output": 0.4
+          },
+          "id": "gemini-2.5-flash-lite",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 2.5 Flash-Lite",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.125,
+            "cacheWrite": 0,
+            "input": 1.25,
+            "output": 10,
+            "tiers": [
+              {
+                "cacheRead": 0.25,
+                "cacheWrite": 0,
+                "input": 2.5,
+                "inputTokensAbove": 200000,
+                "output": 15
+              }
+            ]
+          },
+          "id": "gemini-2.5-pro",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 2.5 Pro",
+          "reasoning": true
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0,
+            "input": 0.5,
+            "output": 3
+          },
+          "id": "gemini-3-flash-preview",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3 Flash Preview",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.025,
+            "cacheWrite": 0,
+            "input": 0.25,
+            "output": 1.5
+          },
+          "id": "gemini-3.1-flash-lite",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.1 Flash Lite",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 12,
+            "tiers": [
+              {
+                "cacheRead": 0.4,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 18
+              }
+            ]
+          },
+          "id": "gemini-3.1-pro-preview",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.1 Pro Preview",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 12,
+            "tiers": [
+              {
+                "cacheRead": 0.4,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 18
+              }
+            ]
+          },
+          "id": "gemini-3.1-pro-preview-customtools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.1 Pro Preview Custom Tools",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.15,
+            "cacheWrite": 0,
+            "input": 1.5,
+            "output": 9
+          },
+          "id": "gemini-3.5-flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.5 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "id": "gemini-3.5-flash-lite",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.5 Flash Lite",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 0.75,
+            "output": 3.75
+          },
+          "id": "gemini-3.6-flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.6 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 0.75,
+            "output": 3.75
+          },
+          "id": "gemini-3.7-flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.7 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 0.75,
+            "output": 3.75
+          },
+          "id": "gemini-3.8-flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 3.8 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 10
+          },
+          "id": "gemini-4-argon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 32768,
+          "name": "Gemini 4 Argon",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 1.5,
+            "output": 7.5
+          },
+          "id": "gemini-4-hydrogen",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 4 Hydrogen",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.15,
+            "cacheWrite": 0,
+            "input": 3,
+            "output": 15
+          },
+          "id": "gemini-4-neon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini 4 Neon",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "compat": {
+            "requiresToolCallId": true,
+            "supportsStrictMode": true,
+            "thinkingConfig": "level"
+          },
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.15,
+            "cacheWrite": 0,
+            "input": 1.5,
+            "output": 7.5
+          },
+          "id": "gemini-flash-latest",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini Flash Latest",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "compat": {
+            "requiresToolCallId": true,
+            "supportsStrictMode": true,
+            "thinkingConfig": "level"
+          },
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "id": "gemini-flash-lite-latest",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini Flash-Lite Latest",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "compat": {
+            "requiresToolCallId": true,
+            "supportsStrictMode": true,
+            "thinkingConfig": "level"
+          },
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 1.5,
+            "output": 7.5
+          },
+          "id": "gemini-helium",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini Helium",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "compat": {
+            "requiresToolCallId": true,
+            "supportsStrictMode": true,
+            "thinkingConfig": "level"
+          },
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 12,
+            "tiers": [
+              {
+                "cacheRead": 0.4,
+                "cacheWrite": 0,
+                "input": 4,
+                "inputTokensAbove": 200000,
+                "output": 18
+              }
+            ]
+          },
+          "id": "gemini-pro-latest",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini Pro Latest",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 131072,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 0,
+            "input": 1,
+            "output": 5
+          },
+          "id": "gemini-robotics-er-2-preview",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 65536,
+          "name": "Gemini Robotics-ER 2 Preview",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 262144,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "gemma-4-26b-a4b-it",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 32768,
+          "name": "Gemma 4 26B A4B IT",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "HIGH",
+            "low": null,
+            "medium": null,
+            "minimal": "MINIMAL",
+            "off": null
+          }
+        },
+        {
+          "_cfSync": true,
+          "api": "google-generative-ai",
+          "contextWindow": 262144,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "gemma-4-31b-it",
+          "input": [
+            "text",
+            "image"
+          ],
+          "inputLimits": {
+            "images": {
+              "maxPerRequest": 3600,
+              "resize": {
+                "jpegQuality": 80,
+                "maxBytes": 4718592,
+                "maxHeight": 2000,
+                "maxWidth": 2000
+              }
+            },
+            "maxRequestBytes": 20971520
+          },
+          "maxTokens": 32768,
+          "name": "Gemma 4 31B IT",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "HIGH",
+            "low": null,
+            "medium": null,
+            "minimal": "MINIMAL",
+            "off": null
+          }
+        }
+      ]
+    },
+    "ollama": {
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "models": [
+        {
+          "_launch": true,
+          "contextWindow": 262144,
+          "id": "qwen3.8:27b",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        },
+        {
+          "_launch": true,
+          "contextWindow": 1048576,
+          "id": "glm-5.3-flash:cloud",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        },
+        {
+          "_launch": true,
+          "contextWindow": 1048576,
+          "id": "kimi-k3.1-pro:cloud",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        },
+        {
+          "_launch": true,
+          "contextWindow": 1048576,
+          "id": "deepseek-v4.1-flash:cloud",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        }
+      ]
+    },
+    "openai-codex": {
       "modelOverrides": {
-        "claude-opus-4-7": {
-          "name": "Opus 4.7"
+        "gpt-5.6-luna": {
+          "contextWindow": 464000
+        },
+        "gpt-5.6-sol": {
+          "contextWindow": 464000
+        },
+        "gpt-5.6-terra": {
+          "contextWindow": 464000
+        },
+        "gpt-6-astra": {
+          "contextWindow": 464000
+        },
+        "gpt-6-luna": {
+          "contextWindow": 464000
+        },
+        "gpt-6-sol": {
+          "contextWindow": 464000
+        },
+        "gpt-6.1-sol": {
+          "contextWindow": 464000
+        },
+        "gpt-6.1-terra": {
+          "contextWindow": 464000
+        },
+        "gpt-6.2-astra": {
+          "contextWindow": 464000
+        },
+        "gpt-6.2-sol": {
+          "contextWindow": 464000
+        },
+        "gpt-6.3-astra": {
+          "contextWindow": 464000
         }
       }
     }

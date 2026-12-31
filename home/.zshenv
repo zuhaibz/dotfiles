@@ -9,12 +9,17 @@ HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000
 SAVEHIST=10000
 
-export DOTFILES="$(dirname "$(dirname "$(readlink -f "${(%):-%N}")")")"
+export DOTFILES="${${(%):-%N}:A:h:h}"
+export DOTFILES_DIR="$DOTFILES"
 
 export CACHEDIR="$HOME/.local/share"
 export VIM_TMP="$HOME/.vim-tmp"
 # add a config file for ripgrep
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+# pi launch_browser runs windowless Chrome; PI_BROWSER_HEADED=1 pi to watch it
+export PI_COMPUTER_USE_CHROME_EXECUTABLE="$DOTFILES/bin/chrome-headless"
+# pi asks for a 1-hour prompt cache, so a break under an hour still hits the cache
+export PI_CACHE_RETENTION=long
 
 [[ -d "$CACHEDIR" ]] || mkdir -p "$CACHEDIR"
 [[ -d "$VIM_TMP" ]] || mkdir -p "$VIM_TMP"
@@ -31,11 +36,4 @@ typeset -aU path
 
 export EDITOR='nvim'
 export GIT_EDITOR='nvim'
-
-export GOPATH="$HOME/go"
-export GOBIN="$HOME/go/bin"
-export DOCKER_DEFAULT_PLATFORM=linux/amd64
-
-path=($GOBIN $path)
-. "$HOME/.cargo/env"
 

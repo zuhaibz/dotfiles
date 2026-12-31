@@ -17,14 +17,13 @@ if [[ -x "$(command -v rbenv)" ]]; then
   eval "$(rbenv init - --no-rehash zsh)";
 fi
 
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
-
-# cargo
-. "$HOME/.cargo/env"
-
-# java
-export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
+# Linux: sign in manually on tty1 and
+# this hands that shell to uwsm, which runs Hyprland. It stays last because uwsm
+# captures this shell's environment, and the $TTY test keeps uwsm's startup out
+# of tmux panes and ssh logins. pam_systemd tags a tty login
+# XDG_SESSION_TYPE=tty, which Chromium and Electron apps read to pick X11.
+if [[ $OSTYPE == linux* && $TTY == /dev/tty1 ]] && (( $+commands[uwsm] )) &&
+    uwsm check may-start -q; then
+    export XDG_SESSION_TYPE=wayland
+    exec uwsm start -e -D Hyprland hyprland.desktop
+fi
